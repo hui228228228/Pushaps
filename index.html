@@ -1,0 +1,536 @@
+```html
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#09090b" />
+  <title>Отжимания до отношений</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            zinc: {
+              950: '#09090b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    html, body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+      overscroll-behavior-y: none;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    /* Safe area padding for mobile bottom nav */
+    .pb-safe {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-zinc-950 text-zinc-100 flex justify-center selection:bg-emerald-500/30">
+
+  <!-- App Shell (Mobile-first centered container) -->
+  <div class="w-full max-w-md min-h-screen flex flex-col relative bg-zinc-950">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-zinc-950/85 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <svg class="w-5 h-5 text-zinc-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm font-extrabold tracking-tight leading-tight text-white">Отжимания</h1>
+          <p class="text-[11px] font-medium text-zinc-400 leading-tight">до отношений</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div id="header-days-badge" class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-300">
+          0 дн.
+        </div>
+        <button onclick="switchTab('settings')" aria-label="Настройки" class="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white active:scale-95 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="app-content" class="flex-1 px-4 pt-4 pb-28 overflow-y-auto">
+      <!-- Rendered dynamically by JS -->
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-800/90 px-2 pt-2 pb-safe">
+      <div class="grid grid-cols-4 gap-1">
+        <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span class="text-[11px] font-semibold">Главная</span>
+        </button>
+
+        <button onclick="switchTab('chart')" id="nav-chart" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+          </svg>
+          <span class="text-[11px] font-semibold">График</span>
+        </button>
+
+        <button onclick="switchTab('girls')" id="nav-girls" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+          <span class="text-[11px] font-semibold">Девушки</span>
+        </button>
+
+        <button onclick="switchTab('history')" id="nav-history" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="text-[11px] font-semibold">История</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm pointer-events-none opacity-0 transition-all duration-300 translate-y-[-8px]">
+      <div id="toast-inner" class="px-4 py-3 rounded-2xl bg-zinc-900 border border-zinc-700 shadow-2xl text-sm font-medium text-white flex items-center gap-2.5">
+        <span id="toast-icon">✨</span>
+        <span id="toast-text" class="flex-1"></span>
+      </div>
+    </div>
+
+    <!-- Reusable Modal Overlay -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+      <div id="modal-box" class="w-full max-w-md bg-zinc-900 border-t sm:border border-zinc-800 rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[88vh] overflow-y-auto animate-fade-in">
+        <!-- Modal content injected dynamically -->
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & STORAGE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY = 'pushup_challenge_v1';
+    let currentTab = 'home';
+    let chartMode = 'key'; // 'key' (upgrades/debuffs) or 'all'
+    let selectedChartIndex = null;
+    let toastTimer = null;
+
+    /**
+     * Returns today's date string in local timezone (YYYY-MM-DD)
+     */
+    function getTodayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    /**
+     * Formats timestamp to short Russian date/time (e.g. "08.12, 14:30")
+     */
+    function formatDateTime(ts) {
+      const d = new Date(ts);
+      const day = String(d.getDate()).padStart(2, '0');
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const hours = String(d.getHours()).padStart(2, '0');
+      const mins = String(d.getMinutes()).padStart(2, '0');
+      return `${day}.${month} · ${hours}:${mins}`;
+    }
+
+    function formatShortDate(ts) {
+      const d = new Date(ts);
+      return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    /**
+     * Default initial state for a fresh challenge
+     */
+    function getInitialState() {
+      const now = Date.now();
+      return {
+        pushups: 1,
+        cycleDays: 0, // 0..9 completed days in current 10-day cycle
+        totalCompletedDays: 0,
+        lastCompletedDate: null,
+        rounding: 'round', // 'ceil' | 'round' | 'floor'
+        inRelationship: false,
+        partnerId: null,
+        girls: [],
+        history: [
+          {
+            id: 'h_init',
+            timestamp: now,
+            type: 'start',
+            title: 'Старт челленджа',
+            detail: 'Начинаем с 1 отжимания в день',
+            prevPushups: 1,
+            newPushups: 1
+          }
+        ],
+        undoStack: []
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getInitialState();
+        const parsed = JSON.parse(raw);
+        return { ...getInitialState(), ...parsed };
+      } catch (e) {
+        console.error('Ошибка загрузки localStorage:', e);
+        return getInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Ошибка сохранения localStorage:', e);
+        showToast('Не удалось сохранить данные', '⚠️');
+      }
+    }
+
+    /**
+     * Saves a deep snapshot of current state to undoStack before mutating
+     */
+    function pushUndoSnapshot() {
+      const { undoStack, ...snapshot } = state;
+      const cloned = JSON.parse(JSON.stringify(snapshot));
+      state.undoStack = [cloned, ...(state.undoStack || [])].slice(0, 15);
+    }
+
+    /**
+     * Restores the most recent state from undoStack
+     */
+    function performUndo() {
+      if (!state.undoStack || state.undoStack.length === 0) {
+        showToast('Нечего отменять', 'ℹ️');
+        return;
+      }
+      const [prev, ...rest] = state.undoStack;
+      state = { ...prev, undoStack: rest };
+      saveState();
+      render();
+      showToast('Последнее действие отменено', '↩️');
+    }
+
+    // =========================================================================
+    // 2. CORE MATH & RULES ENGINE
+    // =========================================================================
+    function applyRounding(value, mode = state.rounding) {
+      let res = value;
+      if (mode === 'ceil') res = Math.ceil(value);
+      else if (mode === 'floor') res = Math.floor(value);
+      else res = Math.round(value);
+      return Math.max(1, res);
+    }
+
+    function getGirlById(id) {
+      return state.girls.find(g => g.id === id) || null;
+    }
+
+    function isDoneToday() {
+      return state.lastCompletedDate === getTodayStr();
+    }
+
+    /**
+     * Marks today as completed (or simulates a completed day if forceSimulate = true)
+     */
+    function completeDay(forceSimulate = false) {
+      if (state.inRelationship) {
+        showToast('Счётчик на паузе во время отношений', '❤️');
+        return;
+      }
+      if (!forceSimulate && isDoneToday()) {
+        showToast('Сегодня уже выполнено!', '✅');
+        return;
+      }
+
+      pushUndoSnapshot();
+      const prevPushups = state.pushups;
+      state.totalCompletedDays += 1;
+      state.cycleDays += 1;
+      if (!forceSimulate) {
+        state.lastCompletedDate = getTodayStr();
+      }
+
+      if (state.cycleDays >= 10) {
+        state.pushups += 4;
+        state.cycleDays = 0;
+        state.history.unshift({
+          id: 'h_' + Date.now() + Math.random().toString(36).slice(2, 6),
+          timestamp: Date.now(),
+          type: 'upgrade',
+          title: 'Цикл 10 дней завершён! (+4)',
+          detail: `Норма выросла: ${prevPushups} → ${state.pushups} отжиманий`,
+          prevPushups,
+          newPushups: state.pushups
+        });
+        showToast(`Апгрейд! Теперь норма: ${state.pushups} (+4)`, '🔥');
+      } else {
+        state.history.unshift({
+          id: 'h_' + Date.now() + Math.random().toString(36).slice(2, 6),
+          timestamp: Date.now(),
+          type: 'done',
+          title: forceSimulate ? 'Симуляция дня' : 'День выполнен',
+          detail: `Сделано ${state.pushups} отж. · Цикл ${state.cycleDays}/10`,
+          prevPushups,
+          newPushups: state.pushups
+        });
+        showToast(`Отлично! День ${state.cycleDays} из 10 закрыт`, '💪');
+      }
+
+      saveState();
+      render();
+    }
+
+    /**
+     * Undoes today's completion if user tapped accidentally
+     */
+    function undoTodayCompletion() {
+      if (!isDoneToday()) return;
+      // If the very last action in undoStack corresponds to today, use Undo
+      if (state.undoStack && state.undoStack.length > 0 && state.history[0] && (state.history[0].type === 'done' || state.history[0].type === 'upgrade')) {
+        performUndo();
+      } else {
+        pushUndoSnapshot();
+        state.lastCompletedDate = null;
+        saveState();
+        render();
+        showToast('Отметка за сегодня снята', '↩️');
+      }
+    }
+
+    /**
+     * Applies Sickness debuff (÷1.5)
+     */
+    function applySickness() {
+      pushUndoSnapshot();
+      const prev = state.pushups;
+      const next = applyRounding(prev / 1.5);
+      state.pushups = next;
+      state.history.unshift({
+        id: 'h_' + Date.now(),
+        timestamp: Date.now(),
+        type: 'sick',
+        title: 'Заболел (÷1.5)',
+        detail: `Норма: ${prev} → ${next} отжиманий`,
+        prevPushups: prev,
+        newPushups: next
+      });
+      saveState();
+      closeModal();
+      render();
+      showToast(`Выздоравливай! Норма снижена до ${next}`, '🤒');
+    }
+
+    /**
+     * Applies a romantic event for a specific girl (with 4-reset cap)
+     * eventType: 'love' | 'attach' | 'rel_start' | 'rel_end'
+     */
+    function applyRomanticEvent(girlId, eventType) {
+      const girl = getGirlById(girlId);
+      if (!girl) return;
+
+      pushUndoSnapshot();
+      const prev = state.pushups;
+      let next = prev;
+      let limitReached = false;
+
+      if (girl.resets < 4) {
+        next = applyRounding(prev / 2);
+        girl.resets += 1;
+        state.pushups = next;
+      } else {
+        limitReached = true;
+      }
+
+      const labels = {
+        love: 'Влюбился',
+        attach: 'Сильно привязался',
+        rel_start: 'Начал отношения',
+        rel_end: 'Закончил отношения'
+      };
+
+      let extraNote = '';
+      if (eventType === 'rel_start') {
+        state.inRelationship = true;
+        state.partnerId = girl.id;
+        state.cycleDays = 0; // Resets 10-day progress to Day 1 (0/10)
+        extraNote = ' · Пауза, цикл сброшен (0/10)';
+      } else if (eventType === 'rel_end') {
+        state.inRelationship = false;
+        state.partnerId = null;
+        extraNote = ' · Пауза снята';
+      }
+
+      const resetLabel = limitReached
+        ? `Лимит 4/4 (норма ${prev} не снижена)`
+        : `Сброс ${girl.resets}/4 · ${prev} → ${next}`;
+
+      state.history.unshift({
+        id: 'h_' + Date.now(),
+        timestamp: Date.now(),
+        type: eventType,
+        title: `${labels[eventType]} — ${girl.name}`,
+        detail: `${resetLabel}${extraNote}`,
+        prevPushups: prev,
+        newPushups: next,
+        girlName: girl.name,
+        resetCount: girl.resets
+      });
+
+      saveState();
+      closeModal();
+      render();
+
+      if (limitReached) {
+        showToast('Лимит 4/4 достигнут — норма не снижена', '🛡️');
+      } else if (eventType === 'rel_start') {
+        showToast(`Отношения с ${girl.name}! Пауза и норма ${next}`, '❤️');
+      } else if (eventType === 'rel_end') {
+        showToast(`Отношения завершены. Возврат в строй: ${next}`, '💔');
+      } else {
+        showToast(`${labels[eventType]} (${girl.name}): ${prev} → ${next}`, '💘');
+      }
+    }
+
+    function addGirl(name) {
+      const trimmed = name.trim();
+      if (!trimmed) return null;
+      const existing = state.girls.find(g => g.name.toLowerCase() === trimmed.toLowerCase());
+      if (existing) return existing;
+
+      const newGirl = {
+        id: 'g_' + Date.now() + Math.random().toString(36).slice(2, 5),
+        name: trimmed,
+        resets: 0
+      };
+      state.girls.unshift(newGirl);
+      saveState();
+      return newGirl;
+    }
+
+    function deleteGirl(girlId) {
+      if (state.inRelationship && state.partnerId === girlId) {
+        showToast('Сначала завершите текущие отношения', '⚠️');
+        return;
+      }
+      pushUndoSnapshot();
+      state.girls = state.girls.filter(g => g.id !== girlId);
+      saveState();
+      closeModal();
+      render();
+      showToast('Запись удалена', '🗑️');
+    }
+
+    // =========================================================================
+    // 3. UI UTILITIES (TOAST & MODAL)
+    // =========================================================================
+    function showToast(text, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = text;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('opacity-0', 'translate-y-[-8px]');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-[-8px]');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3000);
+    }
+
+    function openModal(html) {
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-box');
+      box.innerHTML = html;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('modal-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-overlay') closeModal();
+    });
+
+    function switchTab(tab) {
+      currentTab = tab;
+      selectedChartIndex = null;
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // =========================================================================
+    // 4. MODALS (SICK, ROMANTIC EVENT, ADD GIRL, MANUAL EDIT)
+    // =========================================================================
+    function openSickModal() {
+      const next = applyRounding(state.pushups / 1.5);
+      const modeNames = { ceil: 'Вверх', round: 'По математике', floor: 'Вниз' };
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-amber-400 flex item
