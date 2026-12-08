@@ -1,535 +1,2054 @@
 <!DOCTYPE html>
-<html lang="ru" class="dark">
+<html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#09090b" />
-  <title>Отжимания до отношений</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#09090b">
+<title>Отжимания до отношений</title>
+<link id="dyn-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%2309090b'/%3E%3Crect x='12' y='12' width='168' height='168' rx='36' fill='%2310b981'/%3E%3Cpath d='M108 38L56 106h38l-10 48 52-68H98l10-48z' fill='%2309090b'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%2310b981'/%3E%3Cpath d='M108 38L56 106h38l-10 48 52-68H98l10-48z' fill='%2309090b'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#09090b;
+  --surface:#121217;
+  --surface2:#191922;
+  --surface3:#232330;
+  --border:#272733;
+  --text:#f4f4f8;
+  --muted:#9494a8;
+  --dim:#636378;
+  --green:#10b981;
+  --green-d:#059669;
+  --green-bg:rgba(16,185,129,.14);
+  --pink:#f43f5e;
+  --pink-bg:rgba(244,63,94,.14);
+  --yellow:#f59e0b;
+  --yellow-bg:rgba(245,158,11,.14);
+  --purple:#a855f7;
+  --purple-bg:rgba(168,85,247,.16);
+  --blue:#38bdf8;
+  --blue-bg:rgba(56,189,248,.14);
+  --red:#ef4444;
+  --radius:18px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;height:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;min-height:100vh;padding-bottom:calc(74px + var(--safe-b))}
+button,input,select,textarea{font-family:inherit;color:inherit;outline:none}
+button{cursor:pointer;border:none;background:none}
+.hide{display:none!important}
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+/* Header */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(9,9,11,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.brand{display:flex;align-items:center;gap:10px;user-select:none}
+.logo{
+  width:38px;height:38px;border-radius:12px;
+  background:linear-gradient(135deg,#10b981,#059669);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(16,185,129,.28);flex-shrink:0;
+  transition:transform .12s;
+}
+.logo:active{transform:scale(.92)}
+.brand-t{font-size:15px;font-weight:800;letter-spacing:-.2px;line-height:1.15}
+.brand-s{font-size:11px;color:var(--muted);line-height:1.2}
+.top-actions{display:flex;align-items:center;gap:8px}
+.pill-streak{
+  background:var(--surface2);border:1px solid var(--border);
+  padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;
+  display:flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.icon-btn{
+  width:36px;height:36px;border-radius:11px;background:var(--surface2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;color:var(--text);transition:background .15s,transform .1s;
+}
+.icon-btn:active{transform:scale(.93);background:var(--surface3)}
 
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            zinc: {
-              950: '#09090b',
-            }
+/* Main container */
+.wrap{max-width:540px;width:100%;margin:0 auto;padding:14px 14px 24px;flex:1}
+
+/* Cards */
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px;margin-bottom:12px;
+}
+.card-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+
+/* Debuff Banner */
+.debuff-bar{
+  border-radius:14px;padding:10px 13px;margin-bottom:12px;
+  display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;
+  border:1px solid transparent;animation:fadeIn .25s ease;
+}
+.debuff-romance{background:var(--pink-bg);border-color:rgba(244,63,94,.35);color:#fda4af}
+.debuff-sick{background:var(--yellow-bg);border-color:rgba(245,158,11,.35);color:#fcd34d}
+.debuff-rel{background:var(--purple-bg);border-color:rgba(168,85,247,.38);color:#d8b4fe}
+.debuff-lvl{background:var(--green-bg);border-color:rgba(16,185,129,.38);color:#6ee7b7}
+
+/* Hero card */
+.hero{
+  background:radial-gradient(120% 90% at 50% 0%,rgba(16,185,129,.12),transparent 65%),var(--surface);
+  border:1px solid var(--border);border-radius:22px;padding:20px 16px 18px;margin-bottom:12px;text-align:center;position:relative;overflow:hidden;
+}
+.hero.in-rel{
+  background:radial-gradient(120% 90% at 50% 0%,rgba(168,85,247,.18),transparent 65%),var(--surface);
+  border-color:rgba(168,85,247,.38);
+}
+.rank-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--surface2);border:1px solid var(--border);
+  padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;
+  color:var(--text);margin-bottom:10px;transition:transform .12s,border-color .15s;
+}
+.rank-badge:active{transform:scale(.96);border-color:var(--green)}
+.hero-num{
+  font-size:74px;font-weight:900;line-height:1;letter-spacing:-3px;
+  background:linear-gradient(180deg,#fff 20%,#a1a1b5 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  user-select:none;margin:4px 0;
+}
+.hero.in-rel .hero-num{
+  background:linear-gradient(180deg,#f3e8ff 10%,#c084fc 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{font-size:13px;color:var(--muted);margin-bottom:14px}
+.rank-quote{font-size:12px;color:var(--dim);font-style:italic;margin-bottom:14px;padding:0 8px}
+
+/* Progress bar */
+.prog-head{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.prog-track{height:10px;background:var(--surface3);border-radius:999px;overflow:hidden;position:relative}
+.prog-fill{height:100%;background:linear-gradient(90deg,#10b981,#34d399);border-radius:999px;transition:width .35s cubic-bezier(.4,0,.2,1)}
+.prog-steps{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:8px}
+.prog-dot{height:5px;border-radius:999px;background:var(--surface3);transition:background .25s}
+.prog-dot.on{background:var(--green);box-shadow:0 0 8px rgba(16,185,129,.45)}
+
+/* Main action button */
+.btn-main{
+  width:100%;padding:16px;border-radius:16px;font-size:16px;font-weight:800;
+  background:linear-gradient(135deg,#10b981,#059669);color:#041a12;
+  box-shadow:0 8px 24px rgba(16,185,129,.28);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .12s,filter .15s;margin-top:16px;
+}
+.btn-main:active{transform:scale(.97);filter:brightness(.95)}
+.btn-main.done{
+  background:var(--surface2);color:var(--green);border:1px solid rgba(16,185,129,.4);
+  box-shadow:none;
+}
+.btn-main.rel-btn{
+  background:linear-gradient(135deg,#a855f7,#7e22ce);color:#fff;
+  box-shadow:0 8px 24px rgba(168,85,247,.32);
+}
+
+/* Collapsible set clicker */
+.clicker-toggle{
+  margin-top:10px;width:100%;padding:8px;font-size:12px;font-weight:600;
+  color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.clicker-box{
+  margin-top:8px;background:var(--surface2);border:1px solid var(--border);
+  border-radius:14px;padding:12px;text-align:center;
+}
+.clicker-val{font-size:20px;font-weight:800;margin-bottom:8px}
+.clicker-val span{color:var(--green)}
+.clicker-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.c-btn{
+  background:var(--surface3);border:1px solid var(--border);border-radius:10px;
+  padding:9px 4px;font-size:13px;font-weight:700;color:var(--text);
+}
+.c-btn:active{background:var(--green);color:#041a12}
+
+/* Action grid */
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.act-btn{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:13px 12px;text-align:left;display:flex;flex-direction:column;gap:4px;
+  transition:transform .12s,border-color .15s;
+}
+.act-btn:active{transform:scale(.97)}
+.act-btn .ab-top{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:800}
+.act-btn .ab-sub{font-size:11px;color:var(--muted)}
+.act-pink{border-color:rgba(244,63,94,.28);background:linear-gradient(180deg,rgba(244,63,94,.08),var(--surface))}
+.act-pink .ab-top{color:#fda4af}
+.act-yellow{border-color:rgba(245,158,11,.28);background:linear-gradient(180deg,rgba(245,158,11,.08),var(--surface))}
+.act-yellow .ab-top{color:#fcd34d}
+.act-purple{border-color:rgba(168,85,247,.28);background:linear-gradient(180deg,rgba(168,85,247,.08),var(--surface))}
+.act-purple .ab-top{color:#d8b4fe}
+.act-gray{border-color:var(--border);background:var(--surface)}
+.act-gray .ab-top{color:#cbd5e1}
+
+/* Mini stats strip */
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.mini-stat{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:11px 8px;text-align:center;
+}
+.mini-v{font-size:18px;font-weight:900;line-height:1.15}
+.mini-l{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* Chart */
+.chart-wrap{position:relative;width:100%;overflow-x:auto;padding:4px 0}
+.chart-svg{width:100%;height:215px;display:block;overflow:visible}
+.chart-tip{
+  margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--surface2);
+  border:1px solid var(--border);font-size:12px;color:var(--muted);
+  display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:42px;
+}
+.forecast-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.f-item{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.f-val{font-size:19px;font-weight:900;color:var(--green)}
+.f-lbl{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* Heatmap Calendar */
+.hm-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);margin-bottom:10px}
+.hm-leg-i{display:flex;align-items:center;gap:5px}
+.hm-dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+.hm-grid{
+  display:grid;grid-template-columns:repeat(14,1fr);gap:4px;
+}
+.hm-cell{
+  aspect-ratio:1;border-radius:4px;background:var(--surface3);
+  border:1px solid rgba(255,255,255,.03);cursor:pointer;transition:transform .1s;
+}
+.hm-cell:active{transform:scale(1.2)}
+.hm-done{background:#10b981}
+.hm-rom{background:#f43f5e}
+.hm-sick{background:#f59e0b}
+.hm-rel{background:#a855f7}
+.hm-skip{background:#52525b}
+.hm-today{outline:2px solid #fff;outline-offset:1px}
+
+/* Girls list */
+.girl-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:14px;margin-bottom:10px;
+}
+.girl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.girl-name{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag-imm{font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--blue-bg);color:var(--blue);border:1px solid rgba(56,189,248,.35)}
+.tag-rel{font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--purple-bg);color:#d8b4fe;border:1px solid rgba(168,85,247,.38)}
+.girl-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.g-seg{height:8px;border-radius:999px;background:var(--surface3)}
+.g-seg.hit{background:var(--pink);box-shadow:0 0 8px rgba(244,63,94,.4)}
+.g-seg.imm{background:var(--blue);box-shadow:0 0 8px rgba(56,189,248,.4)}
+.girl-btns{display:flex;gap:8px}
+.g-btn{
+  flex:1;padding:9px 10px;border-radius:11px;font-size:12px;font-weight:700;
+  background:var(--surface2);border:1px solid var(--border);color:var(--text);
+}
+.g-btn:active{transform:scale(.97)}
+.g-btn.pink{background:var(--pink-bg);border-color:rgba(244,63,94,.3);color:#fda4af}
+.g-btn.purple{background:var(--purple-bg);border-color:rgba(168,85,247,.3);color:#d8b4fe}
+.g-btn.del{flex:0 0 38px;color:var(--dim)}
+
+/* Achievements */
+.ach-header{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:14px;margin-bottom:10px;
+}
+.search-in{
+  width:100%;background:var(--surface2);border:1px solid var(--border);
+  border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;
+}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  white-space:nowrap;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;
+  background:var(--surface2);border:1px solid var(--border);color:var(--muted);
+}
+.chip.active{background:var(--green);color:#041a12;border-color:var(--green)}
+.ach-item{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:12px;margin-bottom:8px;display:flex;gap:11px;align-items:flex-start;
+  position:relative;overflow:hidden;
+}
+.ach-item.locked{opacity:.58;filter:grayscale(.55)}
+.ach-item.unlocked{border-color:rgba(16,185,129,.35)}
+.ach-item.rar-rare.unlocked{border-color:rgba(56,189,248,.45)}
+.ach-item.rar-epic.unlocked{border-color:rgba(168,85,247,.5)}
+.ach-item.rar-legend.unlocked{border-color:rgba(245,158,11,.55);background:linear-gradient(135deg,rgba(245,158,11,.08),var(--surface))}
+.ach-item.rar-cursed.unlocked{border-color:rgba(244,63,94,.55);background:linear-gradient(135deg,rgba(244,63,94,.1),var(--surface))}
+.ach-ico{
+  width:42px;height:42px;border-radius:12px;background:var(--surface2);
+  display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;
+}
+.ach-body{flex:1;min-width:0}
+.ach-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px}
+.ach-name{font-size:14px;font-weight:800;line-height:1.2}
+.ach-rar{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;text-transform:uppercase;flex-shrink:0}
+.r-common{background:var(--surface3);color:var(--muted)}
+.r-rare{background:var(--blue-bg);color:var(--blue)}
+.r-epic{background:var(--purple-bg);color:#d8b4fe}
+.r-legend{background:var(--yellow-bg);color:#fcd34d}
+.r-cursed{background:var(--pink-bg);color:#fda4af}
+.ach-desc{font-size:12px;color:var(--muted);line-height:1.35}
+.ach-date{font-size:10px;color:var(--green);margin-top:4px;font-weight:600}
+
+/* History */
+.hist-item{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:12px;margin-bottom:8px;display:flex;align-items:center;gap:11px;
+}
+.hist-dot{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.hist-info{flex:1;min-width:0}
+.hist-t{font-size:13px;font-weight:700}
+.hist-s{font-size:11px;color:var(--muted);margin-top:2px;word-break:break-word}
+.hist-val{font-size:13px;font-weight:800;white-space:nowrap;text-align:right}
+
+/* Bottom Nav */
+.bnav{
+  position:fixed;bottom:0;left:0;right:0;z-index:40;
+  background:rgba(12,12,16,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(5,1fr);
+  padding:6px 4px calc(8px + var(--safe-b));
+}
+.nb{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:var(--dim);font-size:10px;font-weight:700;padding:4px 2px;transition:color .15s;
+}
+.nb.active{color:var(--green)}
+.nb svg{width:21px;height:21px}
+
+/* Modals */
+.modal-bg{
+  position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.76);
+  backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;
+  padding:12px;animation:fadeIn .16s ease;
+}
+.modal{
+  width:100%;max-width:500px;max-height:88vh;overflow-y:auto;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:22px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
+.m-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.m-title{font-size:17px;font-weight:800}
+.m-close{width:32px;height:32px;border-radius:10px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--muted)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.in{
+  width:100%;background:var(--surface2);border:1px solid var(--border);
+  border-radius:12px;padding:11px 12px;font-size:14px;color:var(--text);
+}
+.btn-full{
+  width:100%;padding:13px;border-radius:13px;font-size:14px;font-weight:800;
+  background:var(--green);color:#041a12;margin-top:6px;
+}
+.btn-full.pink{background:var(--pink);color:#fff}
+.btn-full.purple{background:var(--purple);color:#fff}
+.btn-full.yellow{background:var(--yellow);color:#1f1300}
+.btn-full.sec{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-full.danger{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
+.seg-group{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg-btn{
+  padding:10px 6px;border-radius:11px;font-size:12px;font-weight:700;
+  background:var(--surface2);border:1px solid var(--border);color:var(--muted);text-align:center;
+}
+.seg-btn.active{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+
+/* Ranks list inside modal */
+.rank-row{
+  display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;
+  background:var(--surface2);border:1px solid var(--border);margin-bottom:6px;
+}
+.rank-row.cur{border-color:var(--green);background:var(--green-bg)}
+.rank-row.locked{opacity:.48}
+
+/* Toast */
+.toast-wrap{
+  position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:120;
+  width:calc(100% - 28px);max-width:440px;pointer-events:none;display:flex;flex-direction:column;gap:8px;
+}
+.toast{
+  background:rgba(20,20,28,.96);border:1px solid var(--green);
+  border-radius:15px;padding:11px 14px;box-shadow:0 12px 32px rgba(0,0,0,.55);
+  display:flex;align-items:center;gap:10px;animation:slideDown .25s ease;
+}
+.toast.ach{border-color:#f59e0b;background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(18,18,23,.97))}
+.toast-t{font-size:13px;font-weight:800}
+.toast-s{font-size:11px;color:var(--muted);margin-top:1px}
+
+/* Share canvas preview */
+.share-img{width:100%;border-radius:16px;border:1px solid var(--border);display:block;margin-bottom:10px}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+.empty-state{text-align:center;padding:28px 14px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<header class="topbar">
+  <div class="brand" id="logoBtn">
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="#041a12"/></svg>
+    </div>
+    <div>
+      <div class="brand-t">Отжимания</div>
+      <div class="brand-s">до отношений</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div class="pill-streak" id="streakPill">🔥 0 дн.</div>
+    <button class="icon-btn" id="shareTopBtn" title="Карточка для скриншота" aria-label="Поделиться">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+    </button>
+    <button class="icon-btn" id="settingsBtn" title="Настройки" aria-label="Настройки">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<nav class="bnav">
+  <button class="nb active" data-tab="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+    <span>Главная</span>
+  </button>
+  <button class="nb" data-tab="chart">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-7"/></svg>
+    <span>График</span>
+  </button>
+  <button class="nb" data-tab="girls">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <span>Девушки</span>
+  </button>
+  <button class="nb" data-tab="ach">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+    <span>Ачивки</span>
+  </button>
+  <button class="nb" data-tab="history">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+    <span>История</span>
+  </button>
+</nav>
+
+<div id="modalRoot"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* === DATA TABLES === */
+const RANKS = [{"min": 1, "icon": "🥚", "name": "Эмбрион одиночества", "desc": "Одно отжимание — это даже не разминка, это падение на пол."}, {"min": 2, "icon": "🧻", "name": "Начинающий каблук", "desc": "Готов бежать за цветами, но пока хватает сил только на два раза."}, {"min": 4, "icon": "🤡", "name": "Клоун на испытательном", "desc": "Она смеётся не над шутками, а над твоим подходом."}, {"min": 6, "icon": "📱", "name": "Прочитано 3 дня назад", "desc": "Она просто занята. Очень. Все 72 часа подряд."}, {"min": 8, "icon": "🛋️", "name": "Диванный романтик", "desc": "Руки ещё трясутся, но в переписке ты уже альфа."}, {"min": 10, "icon": "🪦", "name": "Жертва френдзоны", "desc": "«Ты мне как брат» — твоя главная предтренировочная добавка."}, {"min": 12, "icon": "🐶", "name": "Симп-стажёр", "desc": "Носишь её рюкзак, пока сам качаешь трицепс на полу."}, {"min": 15, "icon": "✈️", "name": "Запасной аэродром", "desc": "Когда её бывший опять накосячит — ты уже будешь с рельефом."}, {"min": 18, "icon": "💬", "name": "Мастер голосовых в пустоту", "desc": "Записал ей на 4 минуты, получил «ок 👍»."}, {"min": 21, "icon": "🕯️", "name": "Свечкодержатель 1-го разряда", "desc": "Знаешь все её проблемы с парнями, но не знаешь её губ."}, {"min": 24, "icon": "🥀", "name": "Дед инсайд на коврике", "desc": "Грустный плейлист, пот и нулевая личная жизнь."}, {"min": 27, "icon": "🧱", "name": "Тренажёр для чужой самооценки", "desc": "Твои комплименты кормят её эго, а отжимания — твои грудные."}, {"min": 30, "icon": "🐺", "name": "Одинокий волк на массе", "desc": "Ауф уже не смешно, потому что бицепс реально пошёл."}, {"min": 34, "icon": "🧊", "name": "Холостяк по приговору", "desc": "Природа решила, что твои гены должны сперва подкачаться."}, {"min": 38, "icon": "📵", "name": "Ветеран игнора", "desc": "Уведомления приходят только от банка и оператора."}, {"min": 42, "icon": "🎭", "name": "Заслуженный трагик", "desc": "Каждое отжимание — это «а ведь могли бы гулять за ручку»."}, {"min": 46, "icon": "🔋", "name": "Аккумулятор обиды", "desc": "Работаешь на чистом топливе из чужого «извини, я не готова»."}, {"min": 50, "icon": "🦾", "name": "Инцел с рельефом", "desc": "На пляже все смотрят на пресс, но в телеге всё ещё тишина."}, {"min": 55, "icon": "🗿", "name": "Каменное лицо, мягкое сердце", "desc": "Снаружи скала, внутри готов развалиться от одного «привет»."}, {"min": 60, "icon": "🔥", "name": "Топка тестостерона", "desc": "Девушки нет, зато ты можешь сломать орех лопатками."}, {"min": 65, "icon": "🛡️", "name": "Рыцарь ордена Сухой Спины", "desc": "Потеешь в одиночку, зато доспехи скоро лопнут на груди."}, {"min": 70, "icon": "⚙️", "name": "Машина без личной жизни", "desc": "КПД как у трактора, романтики как у бетономешалки."}, {"min": 75, "icon": "🐕", "name": "Альфа-каблук в запасе", "desc": "Можешь поднять её на одной руке, если она вообще ответит."}, {"min": 80, "icon": "☠️", "name": "Проклятый качок", "desc": "Чем шире спина, тем меньше шансов, что тебя кто-то обнимет."}, {"min": 85, "icon": "⚡", "name": "Генератор кринжа и мышц", "desc": "Флирт на единицу, физуха на сотку."}, {"min": 90, "icon": "🧊", "name": "Абсолютный ноль в любви", "desc": "Физика подтверждает: ниже -273°C только твои шансы в субботу."}, {"min": 95, "icon": "🏋️", "name": "Пленник гравитации", "desc": "Пол видел тебя ближе и чаще, чем любая девушка."}, {"min": 100, "icon": "👑", "name": "Сайтама одиночества", "desc": "Сотка в день. Волосы ещё на месте, личная жизнь — нет."}, {"min": 110, "icon": "🦖", "name": "Тираннозавр наоборот", "desc": "Руки стали огромные, а обнимать всё равно некого."}, {"min": 120, "icon": "💣", "name": "Биологическое оружие френдзоны", "desc": "Один твой взгляд теперь вызывает вопросы у тренеров."}, {"min": 130, "icon": "🛸", "name": "Отшельник орбиты", "desc": "Женский пол для тебя — теория заговора из интернета."}, {"min": 140, "icon": "🔱", "name": "Посейдон сухих простыней", "desc": "Властелин морей пота и пустой второй половины кровати."}, {"min": 150, "icon": "🦍", "name": "Горилла с разбитым сердцем", "desc": "150 в день. Тебе уже проще вырвать дерево, чем написать «го гулять»."}, {"min": 165, "icon": "⚔️", "name": "Берсерк целибата", "desc": "Вместо любви — ярость и идеальная техника."}, {"min": 180, "icon": "🏛️", "name": "Античная статуя в худи", "desc": "Микеланджело бы плакал, а бывшие даже не знают."}, {"min": 200, "icon": "🌋", "name": "Вулкан нереализованной нежности", "desc": "Двести отжиманий. Земля под тобой реально проседает."}, {"min": 220, "icon": "🧬", "name": "Мутант самосовершенствования", "desc": "ДНК переписалась: потребность в ласке заменена на крепатуру."}, {"min": 240, "icon": "🛰️", "name": "Космический бобыль", "desc": "В космосе никто не услышит, как ты кричишь на 239-м повторении."}, {"min": 260, "icon": "🐉", "name": "Дракон на куче гантелей", "desc": "Охраняешь свой стрик жестче, чем сокровища."}, {"min": 280, "icon": "⛓️", "name": "Узник собственного челленджа", "desc": "Ты начал это по приколу. Прикол зашёл слишком далеко."}, {"min": 300, "icon": "🛡️", "name": "Спартанец без царицы", "desc": "Триста! Это не Спарта, это твой список непрочитанных."}, {"min": 325, "icon": "☢️", "name": "Реактор фрустрации", "desc": "Энергии хватит осветить район, но дома всё равно темно."}, {"min": 350, "icon": "👁️", "name": "Познавший пустоту", "desc": "Женщины временны, пампинг грудных — вечен."}, {"min": 375, "icon": "🌪️", "name": "Ураган сублимации", "desc": "Вся романтическая энергия ушла в трицепс. Без остатка."}, {"min": 400, "icon": "🗿", "name": "Гигачад поневоле", "desc": "Челюсть уже квадратная, но ты всё ещё боишься заговорить первым."}, {"min": 430, "icon": "☄️", "name": "Метеорит одиночества", "desc": "Падаешь на пол с такой силой, что соседи снизу молятся."}, {"min": 460, "icon": "👹", "name": "Демон турников и тишины", "desc": "Даже Купидон обходит твой дом стороной — боится получить леща."}, {"min": 500, "icon": "🌌", "name": "Божество целибата", "desc": "500 отжиманий. Отношения тебе больше не нужны — ты сам себе пантеон."}, {"min": 600, "icon": "🕳️", "name": "Чёрная дыра любви", "desc": "Твоя гравитация притягивает всё, кроме взаимности."}, {"min": 750, "icon": "♾️", "name": "Абсолют отжиманий", "desc": "Ты перестал быть человеком. Ты — гидравлический пресс с травмой."}, {"min": 1000, "icon": "🏆", "name": "Финальный босс Земли", "desc": "Тысяча в день. Если ты до сюда дошёл — просто выйди на улицу, брат."}];
+const ACHIEVEMENTS = [{"id": "n_1", "cat": "strength", "rar": "common", "icon": "🐣", "t": "Жалкий старт", "d": "Завершил свой самый первый день. Целое ОДНО отжимание, герой.", "c": "s.totalDaysDone >= 1"}, {"id": "n_5", "cat": "strength", "rar": "common", "icon": "📈", "t": "Первая надбавка", "d": "Дошёл до нормы в 5 отжиманий. Уже тяжелее, чем встать с кровати.", "c": "s.maxNorm >= 5"}, {"id": "n_9", "cat": "strength", "rar": "common", "icon": "🔥", "t": "Почти десятка", "d": "Норма 9. Мать бы гордилась, если бы знала, зачем ты это делаешь.", "c": "s.maxNorm >= 9"}, {"id": "n_13", "cat": "strength", "rar": "common", "icon": "🐈‍⬛", "t": "Чёртова дюжина", "d": "Норма 13. Несчастливое число для и без того несчастливой личной жизни.", "c": "s.maxNorm >= 13"}, {"id": "n_17", "cat": "strength", "rar": "common", "icon": "💪", "t": "Школьный норматив", "d": "Норма 17. Физрук смахнул скупую мужскую слезу.", "c": "s.maxNorm >= 17"}, {"id": "n_21", "cat": "strength", "rar": "common", "icon": "🃏", "t": "Очко", "d": "Норма 21. Хоть где-то повезло.", "c": "s.maxNorm >= 21"}, {"id": "n_25", "cat": "strength", "rar": "rare", "icon": "🧱", "t": "Четвертак", "d": "Норма 25. Руки уже не макароны, а аль-денте.", "c": "s.maxNorm >= 25"}, {"id": "n_30", "cat": "strength", "rar": "rare", "icon": "🐺", "t": "Тридцатка одиночки", "d": "Норма 30. Девушка не появилась, зато появилась вена на предплечье.", "c": "s.maxNorm >= 30"}, {"id": "n_35", "cat": "strength", "rar": "rare", "icon": "🪓", "t": "Лесоруб без избы", "d": "Норма 35. Силы есть, девать некуда.", "c": "s.maxNorm >= 35"}, {"id": "n_40", "cat": "strength", "rar": "rare", "icon": "💣", "t": "Сороковник", "d": "Норма 40. Локти передают привет.", "c": "s.maxNorm >= 40"}, {"id": "n_45", "cat": "strength", "rar": "rare", "icon": "⚙️", "t": "Почти полтинник", "d": "Норма 45. Ты вообще пытаешься с кем-то знакомиться?", "c": "s.maxNorm >= 45"}, {"id": "n_50", "cat": "strength", "rar": "epic", "icon": "🦾", "t": "Полтинник боли", "d": "Норма 50. Это уже не прикол, это образ жизни.", "c": "s.maxNorm >= 50"}, {"id": "n_60", "cat": "strength", "rar": "epic", "icon": "🚜", "t": "Трактор без прицепа", "d": "Норма 60. Можешь пахать поле, но некому варить борщ.", "c": "s.maxNorm >= 60"}, {"id": "n_69", "cat": "strength", "rar": "cursed", "icon": "😏", "t": "Смешная цифра", "d": "Дошёл до нормы 69. Единственная 69 в твоей жизни в этом году.", "c": "s.maxNorm >= 69"}, {"id": "n_75", "cat": "strength", "rar": "epic", "icon": "⚡", "t": "Три четверти сотни", "d": "Норма 75. Футболки начинают сидеть подозрительно хорошо.", "c": "s.maxNorm >= 75"}, {"id": "n_85", "cat": "strength", "rar": "epic", "icon": "🗿", "t": "Монолит", "d": "Норма 85. Твоя грудь уже больше, чем у твоей бывшей.", "c": "s.maxNorm >= 85"}, {"id": "n_100", "cat": "strength", "rar": "legend", "icon": "👑", "t": "Клуб Сайтамы", "d": "Норма 100 в день. Осталось добавить бег 10 км и облысеть.", "c": "s.maxNorm >= 100"}, {"id": "n_120", "cat": "strength", "rar": "legend", "icon": "🦖", "t": "Мутант 120", "d": "Норма 120. Дверные проёмы скоро станут проблемой.", "c": "s.maxNorm >= 120"}, {"id": "n_145", "cat": "strength", "rar": "legend", "icon": "🗓️", "t": "Годовая выдержка", "d": "Норма 145 — уровень целого года без сбросов. Ты вообще выходишь из комнаты?", "c": "s.maxNorm >= 145"}, {"id": "n_175", "cat": "strength", "rar": "legend", "icon": "🦍", "t": "Сереброспинный", "d": "Норма 175. Зоопарк уже прислал оффер.", "c": "s.maxNorm >= 175"}, {"id": "n_200", "cat": "strength", "rar": "legend", "icon": "🌋", "t": "Двухсотый груз", "d": "Норма 200. Это уже тяжёлая атлетика на чувстве одиночества.", "c": "s.maxNorm >= 200"}, {"id": "n_250", "cat": "strength", "rar": "cursed", "icon": "☢️", "t": "Четверть тысячи", "d": "Норма 250. Пожалуйста, скачай хотя бы Тиндер.", "c": "s.maxNorm >= 250"}, {"id": "n_300", "cat": "strength", "rar": "cursed", "icon": "🛡️", "t": "Триста спартанцев", "d": "Норма 300. Все 300 — такие же одинокие мужики.", "c": "s.maxNorm >= 300"}, {"id": "n_400", "cat": "strength", "rar": "cursed", "icon": "☄️", "t": "Убийца паркета", "d": "Норма 400. Пол под тобой протёрся до соседей.", "c": "s.maxNorm >= 400"}, {"id": "n_500", "cat": "strength", "rar": "cursed", "icon": "🌌", "t": "Пятисотка в вечность", "d": "Норма 500. Ты сломал игру и свои суставы.", "c": "s.maxNorm >= 500"}, {"id": "lvl_1", "cat": "strength", "rar": "common", "icon": "⬆️", "t": "Первый левел-ап", "d": "Прошёл первый 10-дневный цикл и получил +4.", "c": "s.levelUps >= 1"}, {"id": "lvl_3", "cat": "strength", "rar": "common", "icon": "📊", "t": "Месячный абонемент", "d": "Закрыл 3 цикла по 10 дней. Уже дешевле, чем зал.", "c": "s.levelUps >= 3"}, {"id": "lvl_5", "cat": "strength", "rar": "rare", "icon": "🔋", "t": "Пять кругов ада", "d": "Закрыл 5 циклов повышения нормы.", "c": "s.levelUps >= 5"}, {"id": "lvl_10", "cat": "strength", "rar": "epic", "icon": "💎", "t": "Десятка апгрейдов", "d": "10 раз пережил +4. Стабильность, которой завидуют банки.", "c": "s.levelUps >= 10"}, {"id": "lvl_25", "cat": "strength", "rar": "legend", "icon": "🔱", "t": "Ветеран циклов", "d": "25 повышений нормы. Ты официально киборг.", "c": "s.levelUps >= 25"}, {"id": "v_10", "cat": "volume", "rar": "common", "icon": "🔟", "t": "Десяточка", "d": "Сделал 10 отжиманий за всё время. Ну, хоть не ноль.", "c": "s.totalReps >= 10"}, {"id": "v_50", "cat": "volume", "rar": "common", "icon": "🪙", "t": "Полсотни в копилку", "d": "50 отжиманий суммарно. Уже можно хвастаться коту.", "c": "s.totalReps >= 50"}, {"id": "v_100", "cat": "volume", "rar": "common", "icon": "💯", "t": "Первая сотня", "d": "100 отжиманий за всю историю челленджа.", "c": "s.totalReps >= 100"}, {"id": "v_250", "cat": "volume", "rar": "common", "icon": "🥤", "t": "Банка энергетика", "d": "250 отжиманий суммарно. Сердце стучит, но не от любви.", "c": "s.totalReps >= 250"}, {"id": "v_500", "cat": "volume", "rar": "common", "icon": "🔨", "t": "Полтысячи", "d": "500 отжиманий. Гравитация начинает тебя уважать.", "c": "s.totalReps >= 500"}, {"id": "v_1000", "cat": "volume", "rar": "rare", "icon": "🏅", "t": "Тысячник", "d": "1 000 отжиманий за всё время! Настоящая отметка.", "c": "s.totalReps >= 1000"}, {"id": "v_2000", "cat": "volume", "rar": "rare", "icon": "🏗️", "t": "Домкрат", "d": "2 000 отжиманий. Поднял эквивалент легковой машины.", "c": "s.totalReps >= 2000"}, {"id": "v_3000", "cat": "volume", "rar": "rare", "icon": "🧊", "t": "Три тысячи одиноких", "d": "3 000 отжиманий. Ни одного свидания, зато какой объём.", "c": "s.totalReps >= 3000"}, {"id": "v_5000", "cat": "volume", "rar": "epic", "icon": "🚂", "t": "Локомотив", "d": "5 000 отжиманий суммарно. Ты сдвинул поезд с места.", "c": "s.totalReps >= 5000"}, {"id": "v_7500", "cat": "volume", "rar": "epic", "icon": "⛰️", "t": "Покоритель высоты", "d": "7 500 отжиманий. Если сложить амплитуду, ты отжался на Эверест.", "c": "s.totalReps >= 7500"}, {"id": "v_10000", "cat": "volume", "rar": "epic", "icon": "👑", "t": "Десять тысяч", "d": "10 000 отжиманий! Правило 10 000 часов, но для пола.", "c": "s.totalReps >= 10000"}, {"id": "v_15000", "cat": "volume", "rar": "epic", "icon": "🐋", "t": "Вес синего кита", "d": "15 000 отжиманий. По тоннажу ты потягал целого кита.", "c": "s.totalReps >= 15000"}, {"id": "v_20000", "cat": "volume", "rar": "legend", "icon": "🚀", "t": "Первая космическая", "d": "20 000 отжиманий. Ты буквально отталкиваешь Землю от себя.", "c": "s.totalReps >= 20000"}, {"id": "v_30000", "cat": "volume", "rar": "legend", "icon": "🏛️", "t": "Строитель пирамид", "d": "30 000 отжиманий. Египтяне бы тебя не отпустили.", "c": "s.totalReps >= 30000"}, {"id": "v_50000", "cat": "volume", "rar": "legend", "icon": "☄️", "t": "Полтинник тысяч", "d": "50 000 отжиманий. Ты точно не накручиваешь счётчик?", "c": "s.totalReps >= 50000"}, {"id": "v_100000", "cat": "volume", "rar": "cursed", "icon": "🌌", "t": "Сто тысяч в пустоту", "d": "100 000 отжиманий. У тебя вместо рук уже гидравлика.", "c": "s.totalReps >= 100000"}, {"id": "v_666", "cat": "volume", "rar": "cursed", "icon": "😈", "t": "Контракт с дьяволом", "d": "Перевалил за 666 отжиманий. Душу продал, а девушку всё равно не выдали.", "c": "s.totalReps >= 666"}, {"id": "v_777", "cat": "volume", "rar": "rare", "icon": "🎰", "t": "Джекпот в казике", "d": "Перешагнул 777 отжиманий. Удача есть, просто не там.", "c": "s.totalReps >= 777"}, {"id": "v_1337", "cat": "volume", "rar": "rare", "icon": "👾", "t": "Элитный задрот", "d": "Перевалил за 1337 отжиманий. Leet-уровень одиночества.", "c": "s.totalReps >= 1337"}, {"id": "v_2026", "cat": "volume", "rar": "rare", "icon": "📅", "t": "Отжался за весь год", "d": "Перешагнул 2026 отжиманий. Символично.", "c": "s.totalReps >= 2026"}, {"id": "v_4200", "cat": "volume", "rar": "rare", "icon": "🌿", "t": "Высокий полёт", "d": "4 200 отжиманий. Дыхалка как у паровоза.", "c": "s.totalReps >= 4200"}, {"id": "v_9000", "cat": "volume", "rar": "epic", "icon": "💥", "t": "IT'S OVER 9000!", "d": "Больше 9 000 отжиманий! Скаутер сломался.", "c": "s.totalReps >= 9000"}, {"id": "v_single_50", "cat": "volume", "rar": "rare", "icon": "🥵", "t": "Потный день", "d": "Закрыл за один день норму 50+ отжиманий.", "c": "s.maxSingleDayReps >= 50"}, {"id": "v_single_100", "cat": "volume", "rar": "epic", "icon": "🩸", "t": "Кровавая сотка", "d": "Выполнил за один день 100+ отжиманий.", "c": "s.maxSingleDayReps >= 100"}, {"id": "v_single_200", "cat": "volume", "rar": "legend", "icon": "⚡", "t": "День титана", "d": "Закрыл за один день 200+ отжиманий. Как ты вообще печатаешь?", "c": "s.maxSingleDayReps >= 200"}, {"id": "st_3", "cat": "streak", "rar": "common", "icon": "🕯️", "t": "Три дня подряд", "d": "Не слился на второй день — уже выше среднего по больнице.", "c": "s.maxStreak >= 3"}, {"id": "st_7", "cat": "streak", "rar": "common", "icon": "📅", "t": "Неделя без срывов", "d": "7 дней подряд. Первая привычка зародилась.", "c": "s.maxStreak >= 7"}, {"id": "st_10", "cat": "streak", "rar": "common", "icon": "🔟", "t": "Декада", "d": "10 дней подряд. Первый цикл закрыт без единого пропуска.", "c": "s.maxStreak >= 10"}, {"id": "st_14", "cat": "streak", "rar": "common", "icon": "🌗", "t": "Две недели", "d": "14 дней подряд. Даже комнатные растения столько не живут.", "c": "s.maxStreak >= 14"}, {"id": "st_21", "cat": "streak", "rar": "rare", "icon": "🧠", "t": "Привычка сформирована", "d": "21 день подряд. Психологи говорят, теперь ты обречён отжиматься.", "c": "s.maxStreak >= 21"}, {"id": "st_30", "cat": "streak", "rar": "rare", "icon": "🛡️", "t": "Железная воля", "d": "30 дней подряд без пропусков! Уважаемо.", "c": "s.maxStreak >= 30"}, {"id": "st_45", "cat": "streak", "rar": "rare", "icon": "⏳", "t": "Полтора месяца", "d": "45 дней подряд. Твоя дисциплина пугает знакомых.", "c": "s.maxStreak >= 45"}, {"id": "st_60", "cat": "streak", "rar": "epic", "icon": "🔥", "t": "Два месяца огня", "d": "60 дней подряд. Стрик длиннее, чем прошлые отношения твоих друзей.", "c": "s.maxStreak >= 60"}, {"id": "st_90", "cat": "streak", "rar": "epic", "icon": "🍂", "t": "Целый сезон", "d": "90 дней подряд. Время года сменилось, а ты всё на полу.", "c": "s.maxStreak >= 90"}, {"id": "st_100", "cat": "streak", "rar": "epic", "icon": "💯", "t": "Сотка дней", "d": "100 дней без единого пропуска. Монументально.", "c": "s.maxStreak >= 100"}, {"id": "st_180", "cat": "streak", "rar": "legend", "icon": "🌓", "t": "Полгода в строю", "d": "180 дней подряд. Полный цикл зима–лето на руках.", "c": "s.maxStreak >= 180"}, {"id": "st_365", "cat": "streak", "rar": "legend", "icon": "🌍", "t": "Вокруг Солнца на руках", "d": "365 дней подряд. Целый год. Встань, потрогай траву.", "c": "s.maxStreak >= 365"}, {"id": "d_total_10", "cat": "streak", "rar": "common", "icon": "📍", "t": "Десять галочек", "d": "Отжался суммарно 10 разных дней.", "c": "s.totalDaysDone >= 10"}, {"id": "d_total_50", "cat": "streak", "rar": "rare", "icon": "🗺️", "t": "Полсотни дней", "d": "50 выполненных дней за всю историю.", "c": "s.totalDaysDone >= 50"}, {"id": "d_total_100", "cat": "streak", "rar": "epic", "icon": "🏰", "t": "Стодневка", "d": "100 выполненных дней. Это уже база.", "c": "s.totalDaysDone >= 100"}, {"id": "d_total_250", "cat": "streak", "rar": "legend", "icon": "🗽", "t": "250 дней в деле", "d": "Четверть тысячи тренировочных дней.", "c": "s.totalDaysDone >= 250"}, {"id": "d_total_500", "cat": "streak", "rar": "cursed", "icon": "🗿", "t": "Пятьсот дней лета", "d": "500 дней в челлендже. Как в том фильме, только без Зои Дешанель.", "c": "s.totalDaysDone >= 500"}, {"id": "skip_1", "cat": "streak", "rar": "common", "icon": "🦥", "t": "Тряпка", "d": "Первый пропуск дня. Ну ничего, лень — тоже позиция.", "c": "s.totalSkips >= 1"}, {"id": "skip_3", "cat": "streak", "rar": "common", "icon": "🛌", "t": "Серийный прогульщик", "d": "Пропустил уже 3 дня. «Завтра точно сделаю», да?", "c": "s.totalSkips >= 3"}, {"id": "skip_7", "cat": "streak", "rar": "rare", "icon": "🐌", "t": "Неделя позора", "d": "Накопил 7 пропусков. Может, челлендж на диване тебе ближе?", "c": "s.totalSkips >= 7"}, {"id": "skip_15", "cat": "streak", "rar": "cursed", "icon": "🪦", "t": "Кладбище обещаний", "d": "15 пропусков. Ты обманываешь даже собственное приложение.", "c": "s.totalSkips >= 15"}, {"id": "skip_comeback", "cat": "streak", "rar": "rare", "icon": "🦅", "t": "Возвращение блудного качка", "d": "Вернулся и закрыл день после пропуска.", "c": "s.flags.comebackAfterSkip"}, {"id": "skip_penalty_paid", "cat": "streak", "rar": "rare", "icon": "💸", "t": "Долг платежом красен", "d": "Отработал штрафные отжимания за пропуск.", "c": "s.flags.paidPenalty"}, {"id": "time_night", "cat": "streak", "rar": "rare", "icon": "🦉", "t": "Ночной демон", "d": "Закрыл норму между 00:00 и 04:59. Сон для слабых.", "c": "s.flags.doneAtNight"}, {"id": "time_3am", "cat": "streak", "rar": "cursed", "icon": "👻", "t": "Призрак 3 часов ночи", "d": "Отжался ровно в 3 часа ночи. Демоны под кроватью в шоке.", "c": "s.flags.doneAt3am"}, {"id": "time_early", "cat": "streak", "rar": "rare", "icon": "🌅", "t": "Жаворонок-мазохист", "d": "Закрыл норму до 7 утра. Ты вообще человек?", "c": "s.flags.doneEarly"}, {"id": "time_lastmin", "cat": "streak", "rar": "epic", "icon": "⏰", "t": "В последний вагон", "d": "Закрыл день после 23:30. Любишь жить на грани.", "c": "s.flags.doneLastMinute"}, {"id": "time_friday", "cat": "streak", "rar": "rare", "icon": "🍻", "t": "Пятница-развратница", "d": "Отжался в пятницу вечером после 20:00. Другие в баре, ты на полу.", "c": "s.flags.doneFridayNight"}, {"id": "r_first", "cat": "romance", "rar": "common", "icon": "💘", "t": "Первая кровь", "d": "Первый романтический сброс ÷2. Она ещё не знает, что порезала тебе бицепс.", "c": "s.totalRomanceHits >= 1"}, {"id": "r_3", "cat": "romance", "rar": "common", "icon": "💔", "t": "Хрупкое сердечко", "d": "3 романтических сброса. Влюбляешься быстрее, чем греется чайник.", "c": "s.totalRomanceHits >= 3"}, {"id": "r_5", "cat": "romance", "rar": "rare", "icon": "🎭", "t": "Драматург", "d": "5 романтических сбросов. Из твоих страданий уже можно снять сериал на Нетфликсе.", "c": "s.totalRomanceHits >= 5"}, {"id": "r_10", "cat": "romance", "rar": "epic", "icon": "🥀", "t": "Ветеран разбитых сердец", "d": "10 раз делил отжимания на два. Ты вообще учишься на ошибках?", "c": "s.totalRomanceHits >= 10"}, {"id": "r_20", "cat": "romance", "rar": "legend", "icon": "🩸", "t": "Кровотечение души", "d": "20 романтических сбросов. Твоя норма похожа на кардиограмму.", "c": "s.totalRomanceHits >= 20"}, {"id": "r_50", "cat": "romance", "rar": "cursed", "icon": "🤡", "t": "Вечный страдалец", "d": "50 сбросов от любви. Поздравляю, ты — ходячий турецкий сериал.", "c": "s.totalRomanceHits >= 50"}, {"id": "g_1", "cat": "romance", "rar": "common", "icon": "👤", "t": "Объект наблюдения", "d": "Добавил первую девушку в список. Досье открыто.", "c": "s.girls.length >= 1"}, {"id": "g_3", "cat": "romance", "rar": "common", "icon": "💘", "t": "Влюбчивый качок", "d": "В списке уже 3 разные девушки. Сердце — как проходной двор.", "c": "s.girls.length >= 3"}, {"id": "g_5", "cat": "romance", "rar": "rare", "icon": "📚", "t": "Коллекционер травм", "d": "5 девушек в списке. Собираешь их как покемонов.", "c": "s.girls.length >= 5"}, {"id": "g_10", "cat": "romance", "rar": "epic", "icon": "🗂️", "t": "Картотека Казановы", "d": "10 девушек в списке, а отношений всё равно ноль. Впечатляет.", "c": "s.girls.length >= 10"}, {"id": "g_20", "cat": "romance", "rar": "cursed", "icon": "🏛️", "t": "Архив разбитых надежд", "d": "20 девушек в базе. Может, дело всё-таки в тебе?", "c": "s.girls.length >= 20"}, {"id": "g_imm_1", "cat": "romance", "rar": "rare", "icon": "🛡️", "t": "Иммунитет", "d": "Добил одну девушку до лимита 4/4 сбросов. Больше она тебя не ослабит.", "c": "s.girls.some(g => g.hits >= 4)"}, {"id": "g_imm_3", "cat": "romance", "rar": "epic", "icon": "🧱", "t": "Тройная броня", "d": "Добил до иммунитета 4/4 сразу трёх разных девушек. Тебя уже ничем не пробить.", "c": "s.girls.filter(g => g.hits >= 4).length >= 3"}, {"id": "g_imm_5", "cat": "romance", "rar": "cursed", "icon": "🗿", "t": "Мёртвый внутри", "d": "5 девушек с иммунитетом 4/4. Твои чувства официально атрофировались.", "c": "s.girls.filter(g => g.hits >= 4).length >= 5"}, {"id": "g_imm_try", "cat": "romance", "rar": "rare", "icon": "🚫", "t": "Бить в стену", "d": "Попытался словить 5-й сброс от девушки, у которой уже 4/4 иммунитет.", "c": "s.flags.hitImmuneGirl"}, {"id": "rel_1", "cat": "romance", "rar": "epic", "icon": "💍", "t": "Ура, выбрался!", "d": "Начал отношения! Норма обнулена до 1. Поздравляем, предатель челленджа.", "c": "s.totalRelationships >= 1"}, {"id": "rel_end_1", "cat": "romance", "rar": "epic", "icon": "🚪", "t": "С возвращением, солдат", "d": "Закончил отношения и вернулся в челлендж. Пол скучал по тебе.", "c": "s.totalBreakups >= 1"}, {"id": "rel_2", "cat": "romance", "rar": "epic", "icon": "🔄", "t": "Второй заход", "d": "Начал вторые отношения за время челленджа. Неплохая статистика!", "c": "s.totalRelationships >= 2"}, {"id": "rel_3", "cat": "romance", "rar": "legend", "icon": "🎢", "t": "Американские горки", "d": "Три раза входил в отношения и обнулялся. Живёшь на полную.", "c": "s.totalRelationships >= 3"}, {"id": "rel_5", "cat": "romance", "rar": "cursed", "icon": "♻️", "t": "Серийный романтик", "d": "5 отношений! Брат, тебе не трекер отжиманий нужен, а психотерапевт.", "c": "s.totalRelationships >= 5"}, {"id": "rel_olymp", "cat": "romance", "rar": "legend", "icon": "☄️", "t": "Падение с Олимпа", "d": "Начал отношения при норме 50+ и рухнул до единицы. Самый приятный нерф.", "c": "s.flags.fallFromOlympus"}, {"id": "rel_titan", "cat": "romance", "rar": "cursed", "icon": "💥", "t": "Обвал века", "d": "Начал отношения при норме 100+ и сбросился до 1. Экономика мышц рухнула.", "c": "s.flags.fallFrom100"}, {"id": "rel_speed", "cat": "romance", "rar": "cursed", "icon": "⚡", "t": "Спидран по любви", "d": "Начал отношения, когда норма была ещё 1. Даже не вспотел.", "c": "s.flags.relAtOne"}, {"id": "rel_short", "cat": "romance", "rar": "cursed", "icon": "⏱️", "t": "Демо-версия отношений", "d": "Закончил отношения в тот же день, когда начал. Пробный период истёк.", "c": "s.flags.sameDayBreakup"}, {"id": "r_at_one", "cat": "romance", "rar": "common", "icon": "🤡", "t": "Ниже некуда", "d": "Словил романтический сброс ÷2 при норме 1. Делить нечего, но больно.", "c": "s.flags.romanceAtOne"}, {"id": "r_drop_25", "cat": "romance", "rar": "rare", "icon": "📉", "t": "Обвал акций", "d": "Потерял за один романтический сброс сразу 25+ отжиманий.", "c": "s.flags.bigRomanceDrop"}, {"id": "r_drop_50", "cat": "romance", "rar": "epic", "icon": "🌋", "t": "Чёрный вторник", "d": "Потерял за один романтический сброс сразу 50+ отжиманий. Вот это любовь.", "c": "s.flags.hugeRomanceDrop"}, {"id": "r_double_day", "cat": "romance", "rar": "cursed", "icon": "⚡", "t": "Комбо-урон", "d": "Словил 2 романтических сброса за один день. Успокойся, Ромео.", "c": "s.flags.doubleRomanceDay"}, {"id": "r_friendzone", "cat": "romance", "rar": "common", "icon": "🤝", "t": "Добро пожаловать в братья", "d": "Записал событие с типом «Френдзона». Классика жанра.", "c": "s.flags.usedFriendzone"}, {"id": "r_crush", "cat": "romance", "rar": "common", "icon": "😍", "t": "Опять двадцать пять", "d": "Записал событие «Влюбился». Никогда такого не было и вот опять.", "c": "s.flags.usedCrush"}, {"id": "r_attach", "cat": "romance", "rar": "common", "icon": "🧲", "t": "Липучка", "d": "Записал «Сильно привязался». Отлепляйся давай.", "c": "s.flags.usedAttach"}, {"id": "r_breakup_ev", "cat": "romance", "rar": "rare", "icon": "💔", "t": "Финал сезона", "d": "Записал событие «Расстались». Ну, зато время свободное появилось.", "c": "s.flags.usedBreakupEvent"}, {"id": "r_2girls_day", "cat": "romance", "rar": "cursed", "icon": "👀", "t": "Глаза разбегаются", "d": "Отметил сбросы от двух разных девушек в один день. Ловелас комнатный.", "c": "s.flags.twoGirlsOneDay"}, {"id": "r_no_hits_30", "cat": "romance", "rar": "epic", "icon": "🧊", "t": "Ледяное сердце", "d": "Продержался 30 дней подряд без единого романтического сброса.", "c": "s.maxCleanStreak >= 30"}, {"id": "r_no_hits_90", "cat": "romance", "rar": "legend", "icon": "🗿", "t": "Монах Шаолиня", "d": "90 дней без влюблённостей. Чувства отключены за неуплату.", "c": "s.maxCleanStreak >= 90"}, {"id": "sk_1", "cat": "sick", "rar": "common", "icon": "🤧", "t": "Первый чих", "d": "Заболел и поделил норму на 1.5. Лечись, слабак.", "c": "s.totalSickHits >= 1"}, {"id": "sk_3", "cat": "sick", "rar": "common", "icon": "🧪", "t": "Чумной доктор", "d": "Заболел уже 3 раза. Витамины пить пробовал?", "c": "s.totalSickHits >= 3"}, {"id": "sk_5", "cat": "sick", "rar": "rare", "icon": "🏥", "t": "Постоянный клиент аптеки", "d": "5 болезней. Фармацевт уже здоровается по имени.", "c": "s.totalSickHits >= 5"}, {"id": "sk_10", "cat": "sick", "rar": "epic", "icon": "🦠", "t": "Биолаборатория", "d": "10 болезней за челлендж. Твой иммунитет вышел из чата.", "c": "s.totalSickHits >= 10"}, {"id": "sk_20", "cat": "sick", "rar": "cursed", "icon": "☠️", "t": "Естественный отбор", "d": "20 болезней. Как ты вообще дожил до сегодня?", "c": "s.totalSickHits >= 20"}, {"id": "sk_at_one", "cat": "sick", "rar": "common", "icon": "🤒", "t": "Симулянт", "d": "Нажал «Заболел» при норме 1. Даже одно отжимание закосил.", "c": "s.flags.sickAtOne"}, {"id": "sk_combo_rom", "cat": "sick", "rar": "cursed", "icon": "💀", "t": "Двойной удар судьбы", "d": "Заболел и словил романтический сброс в один и тот же день. Вселенная тебя ненавидит.", "c": "s.flags.sickAndRomanceSameDay"}, {"id": "sk_on_lvlup", "cat": "sick", "rar": "epic", "icon": "📉", "t": "Облом года", "d": "Заболел в день повышения нормы. Поднялся и тут же упал.", "c": "s.flags.sickOnLevelUp"}, {"id": "sk_done_same", "cat": "sick", "rar": "rare", "icon": "💊", "t": "Через сопли к звёздам", "d": "Заболел, но всё равно выполнил урезанную норму в тот же день.", "c": "s.flags.doneWhileSick"}, {"id": "sk_double", "cat": "sick", "rar": "cursed", "icon": "🌡️", "t": "Реанимация", "d": "Нажал «Заболел» дважды за один день. У тебя там чума?", "c": "s.flags.doubleSickDay"}, {"id": "sk_drop_30", "cat": "sick", "rar": "rare", "icon": "📉", "t": "Вирус-киллер", "d": "Болезнь срезала сразу 30+ отжиманий с нормы.", "c": "s.flags.bigSickDrop"}, {"id": "sk_clean_60", "cat": "sick", "rar": "rare", "icon": "🍎", "t": "Сибирское здоровье", "d": "60 выполненных дней без единой болезни.", "c": "s.totalDaysDone >= 60 && s.totalSickHits === 0"}, {"id": "sk_survive_winter", "cat": "sick", "rar": "rare", "icon": "❄️", "t": "Зимостойкий", "d": "Отжимался зимой (декабрь–февраль).", "c": "s.flags.winterPushup"}, {"id": "sk_survive_summer", "cat": "sick", "rar": "rare", "icon": "☀️", "t": "Пляжный сезон", "d": "Отжимался летом (июнь–август).", "c": "s.flags.summerPushup"}, {"id": "sk_all_debuffs", "cat": "sick", "rar": "cursed", "icon": "🧿", "t": "Полный букет", "d": "За всю историю собрал и болезнь, и романтику, и пропуск, и отношения.", "c": "s.totalSickHits>=1 && s.totalRomanceHits>=1 && s.totalSkips>=1 && s.totalRelationships>=1"}, {"id": "sk_zero_sick_30", "cat": "sick", "rar": "common", "icon": "🥦", "t": "Пока живой", "d": "30 выполненных дней и ни одной болезни.", "c": "s.totalDaysDone >= 30 && s.totalSickHits === 0"}, {"id": "sk_after_breakup", "cat": "sick", "rar": "cursed", "icon": "🤧", "t": "Психосоматика", "d": "Заболел после расставания. Классика.", "c": "s.totalBreakups >= 1 && s.totalSickHits >= 1"}, {"id": "sk_triple_nerf", "cat": "sick", "rar": "cursed", "icon": "📉", "t": "Деградация в прямом эфире", "d": "Словил 3 любых нерфа (романтика/болезнь) за 3 дня.", "c": "s.flags.tripleNerf3Days"}, {"id": "dk_1", "cat": "dark", "rar": "common", "icon": "🪞", "t": "Посмотри в зеркало", "d": "Ты реально поставил себе приложение, чтобы качаться из-за отсутствия девушки.", "c": "s.totalDaysDone >= 2"}, {"id": "dk_2", "cat": "dark", "rar": "common", "icon": "🪦", "t": "Личная жизнь: 404", "d": "Прошло 15 дней, а кнопка «Начал отношения» всё ещё в пыли.", "c": "s.totalDaysDone >= 15 && s.totalRelationships === 0"}, {"id": "dk_3", "cat": "dark", "rar": "rare", "icon": "⚰️", "t": "Крышка гроба", "d": "40 дней, ни одних отношений. Зато гроб сам сможешь донести.", "c": "s.totalDaysDone >= 40 && s.totalRelationships === 0"}, {"id": "dk_4", "cat": "dark", "rar": "epic", "icon": "🦴", "t": "Скелет в шкафу", "d": "100 дней в челлендже без отношений. Даже твоя тень думает уйти к другому.", "c": "s.totalDaysDone >= 100 && s.totalRelationships === 0"}, {"id": "dk_5", "cat": "dark", "rar": "cursed", "icon": "🕯️", "t": "Отпевание харизмы", "d": "200 дней без отношений. Твоя харизма официально признана мёртвой.", "c": "s.totalDaysDone >= 200 && s.totalRelationships === 0"}, {"id": "dk_6", "cat": "dark", "rar": "common", "icon": "🤡", "t": "Мазохист с округлением", "d": "Выбрал округление ВВЕРХ. Любишь, когда тебе больно, да?", "c": "s.rounding === 'ceil'"}, {"id": "dk_7", "cat": "dark", "rar": "common", "icon": "🍼", "t": "Жалкий нытик", "d": "Выбрал округление ВНИЗ. Лишнее отжимание пугает, пупсик?", "c": "s.rounding === 'floor'"}, {"id": "dk_8", "cat": "dark", "rar": "rare", "icon": "💸", "t": "Дно пробито", "d": "После сброса оказался на норме 1, имея раньше 20+. Начинай заново, лузер.", "c": "s.maxNorm >= 20 && s.norm === 1 && !s.inRelationship"}, {"id": "dk_9", "cat": "dark", "rar": "epic", "icon": "🕳️", "t": "Сизифов труд", "d": "Скатился с 40+ до меньше 5. Кати свой камень обратно в гору.", "c": "s.maxNorm >= 40 && s.norm <= 5 && !s.inRelationship"}, {"id": "dk_10", "cat": "dark", "rar": "cursed", "icon": "🔥", "t": "Адский Сизиф", "d": "Скатился с 80+ обратно на дно (≤ 5). Боги смеются над тобой.", "c": "s.maxNorm >= 80 && s.norm <= 5 && !s.inRelationship"}, {"id": "dk_11", "cat": "dark", "rar": "common", "icon": "📵", "t": "Никому не нужен", "d": "Открыл карточку для скриншота. И кому ты это собрался отправлять?", "c": "s.flags.openedShare"}, {"id": "dk_12", "cat": "dark", "rar": "rare", "icon": "📸", "t": "Кричащее одиночество", "d": "Скачал карточку статистики. Надеешься, что кто-то пожалеет?", "c": "s.flags.downloadedShare"}, {"id": "dk_13", "cat": "dark", "rar": "rare", "icon": "🧂", "t": "Солевой запас", "d": "Отметил девушку, потом через неё же словил 2 сброса. Грабли вкусные?", "c": "s.girls.some(g => g.hits >= 2)"}, {"id": "dk_14", "cat": "dark", "rar": "epic", "icon": "🔨", "t": "Тупой и ещё тупее", "d": "Словил 3 сброса от одной и той же девушки. С третьего раза тоже не дошло?", "c": "s.girls.some(g => g.hits >= 3)"}, {"id": "dk_15", "cat": "dark", "rar": "cursed", "icon": "🧠", "t": "Отсутствие инстинкта самосохранения", "d": "Довёл девушку до 4/4, а потом начал с ней отношения.", "c": "s.flags.datedImmuneGirl"}, {"id": "dk_16", "cat": "dark", "rar": "rare", "icon": "🧟", "t": "Некромант", "d": "Словил сброс от девушки, с которой уже расставался. Откапываешь трупы?", "c": "s.flags.hitAfterBreakup"}, {"id": "dk_17", "cat": "dark", "rar": "common", "icon": "📉", "t": "Падение нравов", "d": "Словил сброс ещё до того, как дошёл до 10 отжиманий. Быстро сдался.", "c": "s.totalRomanceHits >= 1 && s.maxNorm < 10"}, {"id": "dk_18", "cat": "dark", "rar": "rare", "icon": "🎭", "t": "Самообман", "d": "Нажал «Отменить последнее действие». Не стыдно читерить перед самим собой?", "c": "s.flags.usedUndo"}, {"id": "dk_19", "cat": "dark", "rar": "epic", "icon": "🤥", "t": "Хронический врун", "d": "Использовал отмену действия 5 раз. В зеркало спокойно смотришь?", "c": "s.stats.undoCount >= 5"}, {"id": "dk_20", "cat": "dark", "rar": "cursed", "icon": "💩", "t": "Моральное банкротство", "d": "Использовал отмену 15 раз. Да удали уже челлендж, не мучайся.", "c": "s.stats.undoCount >= 15"}, {"id": "dk_21", "cat": "dark", "rar": "common", "icon": "🐭", "t": "Крыса-тестировщик", "d": "Нажал «Симулировать +1 день». Реальных дней не хватает?", "c": "s.flags.usedSim"}, {"id": "dk_22", "cat": "dark", "rar": "rare", "icon": "⏳", "t": "Повелитель фейкового времени", "d": "Просимулировал 10+ дней. Мышцы от кликов по экрану не растут, гений.", "c": "s.stats.simCount >= 10"}, {"id": "dk_23", "cat": "dark", "rar": "cursed", "icon": "🤡", "t": "Накрутчик 80 уровня", "d": "Просимулировал 50+ дней. Выдуманный бицепс выглядит потрясающе.", "c": "s.stats.simCount >= 50"}, {"id": "dk_24", "cat": "dark", "rar": "common", "icon": "🧱", "t": "Об стенку горох", "d": "Пропустил день со штрафом. Сам себя наказываешь, как взрослый.", "c": "s.skipMode === 'penalty' && s.totalSkips >= 1"}, {"id": "dk_25", "cat": "dark", "rar": "common", "icon": "🧸", "t": "Мягкотелый", "d": "Оставил пропуски без штрафа. Боишься двух лишних отжиманий?", "c": "s.skipMode === 'none' && s.totalSkips >= 2"}, {"id": "dk_26", "cat": "dark", "rar": "rare", "icon": "🔪", "t": "Убийца времени", "d": "Листаешь свои же ачивки вместо того, чтобы пойти познакомиться.", "c": "s.stats.achTabOpens >= 5"}, {"id": "dk_27", "cat": "dark", "rar": "epic", "icon": "🕳️", "t": "Бездна самокопания", "d": "Открыл вкладку ачивок 25 раз. Дофамин с пола собираешь?", "c": "s.stats.achTabOpens >= 25"}, {"id": "dk_28", "cat": "dark", "rar": "rare", "icon": "📊", "t": "Аналитик пустоты", "d": "Открыл график 15 раз. Кривая твоей личной жизни всё равно прямая.", "c": "s.stats.chartTabOpens >= 15"}, {"id": "dk_29", "cat": "dark", "rar": "cursed", "icon": "👻", "t": "Призрак для женщин", "d": "Норма 30+, и при этом 0 девушек в списке. Ты вообще видел женщин вживую?", "c": "s.maxNorm >= 30 && s.girls.length === 0"}, {"id": "dk_30", "cat": "dark", "rar": "cursed", "icon": "🏜️", "t": "Пустыня Сахара", "d": "Норма 70+ и 0 девушек в списке. Уровень засухи: катастрофический.", "c": "s.maxNorm >= 70 && s.girls.length === 0"}, {"id": "dk_31", "cat": "dark", "rar": "rare", "icon": "🫠", "t": "Размякший пельмень", "d": "На норме 1 пробыл больше 10 выполненных дней (из-за сбросов). Топчешься в луже.", "c": "s.stats.daysAtNorm1 >= 10"}, {"id": "dk_32", "cat": "dark", "rar": "epic", "icon": "🪨", "t": "Вечный нуб", "d": "Выполнил 25 дней на норме 1. Либо ты влюбляешься каждый вторник, либо это талант.", "c": "s.stats.daysAtNorm1 >= 25"}, {"id": "dk_33", "cat": "dark", "rar": "rare", "icon": "🪦", "t": "Похороны надежды", "d": "Зашёл в прогноз одиночества и увидел там 100+ отжиманий через год.", "c": "s.flags.sawBigForecast"}, {"id": "dk_34", "cat": "dark", "rar": "cursed", "icon": "⚰️", "t": "Мрачный жнец стриков", "d": "Сорвал стрик длиной 14+ дней одним пропуском. Больно? Так тебе и надо.", "c": "s.flags.brokeBigStreak"}, {"id": "dk_35", "cat": "dark", "rar": "cursed", "icon": "💀", "t": "Самоубийство стрика", "d": "Сорвал стрик длиной 30+ дней. Можно было просто отжаться, но ты выбрал позор.", "c": "s.flags.brokeHugeStreak"}, {"id": "ab_1", "cat": "absurd", "rar": "common", "icon": "👆", "t": "Любопытная Варвара", "d": "Тапнул по своему рангу, чтобы посмотреть всю лестницу позора.", "c": "s.flags.openedRanks"}, {"id": "ab_2", "cat": "absurd", "rar": "common", "icon": "🔧", "t": "Кручу-верчу", "d": "Поменял режим округления. Ищешь лазейку в математике?", "c": "s.stats.roundingChanges >= 1"}, {"id": "ab_3", "cat": "absurd", "rar": "rare", "icon": "🎰", "t": "Неуверенный в себе", "d": "Поменял режим округления 5 раз. Реши уже, кто ты — тварь дрожащая или качок.", "c": "s.stats.roundingChanges >= 5"}, {"id": "ab_4", "cat": "absurd", "rar": "common", "icon": "💾", "t": "Параноик", "d": "Сделал резервную копию данных. Боишься потерять 5 отжиманий?", "c": "s.flags.exportedBackup"}, {"id": "ab_5", "cat": "absurd", "rar": "rare", "icon": "📦", "t": "Воскрешение из JSON", "d": "Импортировал резервную копию. Бессмертный прогресс.", "c": "s.flags.importedBackup"}, {"id": "ab_6", "cat": "absurd", "rar": "common", "icon": "🔢", "t": "Счетовод", "d": "Раскрыл скрытый кликер подходов.", "c": "s.flags.openedClicker"}, {"id": "ab_7", "cat": "absurd", "rar": "rare", "icon": "🖱️", "t": "Кликер-маньяк", "d": "Накликал в счётчике подходов 20+ нажатий.", "c": "s.stats.clickerTaps >= 20"}, {"id": "ab_8", "cat": "absurd", "rar": "epic", "icon": "⚡", "t": "Печенька-кликер", "d": "Накликал в счётчике подходов 100+ раз. Ты точно отжимаешься, а не в Cookie Clicker играешь?", "c": "s.stats.clickerTaps >= 100"}, {"id": "ab_9", "cat": "absurd", "rar": "rare", "icon": "🤯", "t": "Перевыполнил план", "d": "Накликал в счётчике подходов больше, чем нужно по норме на сегодня. Стахановец!", "c": "s.flags.overclicked"}, {"id": "ab_10", "cat": "absurd", "rar": "common", "icon": "🔄", "t": "Сбросил счётчик", "d": "Обнулил текущий подсчёт подходов. Сбился со счёта на трёх?", "c": "s.flags.resetClicker"}, {"id": "ab_11", "cat": "absurd", "rar": "rare", "icon": "💢", "t": "Бешенство", "d": "Тыкал в уже выполненную кнопку «Выполнено сегодня» 5 раз. Остановись, завтра придёшь!", "c": "s.stats.doneRageTaps >= 5"}, {"id": "ab_12", "cat": "absurd", "rar": "epic", "icon": "🤬", "t": "Сломай экран", "d": "Тыкал в выполненную кнопку 20 раз. Тебе точно нужен психолог.", "c": "s.stats.doneRageTaps >= 20"}, {"id": "ab_13", "cat": "absurd", "rar": "cursed", "icon": "📱", "t": "Пиксель не выдержит", "d": "Тыкал в главную цифру счётчика 15 раз. Она от этого меньше не станет!", "c": "s.stats.heroTaps >= 15"}, {"id": "ab_14", "cat": "absurd", "rar": "rare", "icon": "⚡", "t": "Молния в логотипе", "d": "Тапнул по логотипу приложения 10 раз. Нашёл пасхалку, молодец.", "c": "s.stats.logoTaps >= 10"}, {"id": "ab_15", "cat": "absurd", "rar": "epic", "icon": "🧙", "t": "Хакер пасхалок", "d": "Тапнул по логотипу 33 раза. Больше секретов там нет, честно (или есть?).", "c": "s.stats.logoTaps >= 33"}, {"id": "ab_16", "cat": "absurd", "rar": "cursed", "icon": "👁️", "t": "Иллюминат", "d": "Тапнул по логотипу 69 раз. У тебя реально слишком много свободного времени.", "c": "s.stats.logoTaps >= 69"}, {"id": "ab_17", "cat": "absurd", "rar": "common", "icon": "🔍", "t": "Сыщик", "d": "Воспользовался поиском по ачивкам. Ищешь, чем бы ещё заняться?", "c": "s.flags.searchedAch"}, {"id": "ab_18", "cat": "absurd", "rar": "rare", "icon": "🕵️", "t": "Запрещённый запрос", "d": "Искал в ачивках слово «девушка», «секс» или «любовь». Не там ищешь, брат.", "c": "s.flags.naughtySearch"}, {"id": "ab_19", "cat": "absurd", "rar": "common", "icon": "📜", "t": "Летописец", "d": "Открыл вкладку Истории. Любишь вспоминать свои страдания?", "c": "s.flags.openedHistory"}, {"id": "ab_20", "cat": "absurd", "rar": "rare", "icon": "📚", "t": "Война и мир", "d": "Накопил 50+ записей в журнале истории.", "c": "s.history.length >= 50"}, {"id": "ab_21", "cat": "absurd", "rar": "epic", "icon": "🏛️", "t": "Архивариус", "d": "Накопил 200+ записей в журнале истории.", "c": "s.history.length >= 200"}, {"id": "ab_22", "cat": "absurd", "rar": "common", "icon": "🗓️", "t": "Ткнул в квадратик", "d": "Нажал на день в календаре активности.", "c": "s.flags.tappedCalendar"}, {"id": "ab_23", "cat": "absurd", "rar": "common", "icon": "📍", "t": "Точечный удар", "d": "Нажал на точку на графике, чтобы посмотреть детали.", "c": "s.flags.tappedChartPoint"}, {"id": "ab_24", "cat": "absurd", "rar": "rare", "icon": "🗑️", "t": "Стереть из памяти", "d": "Удалил девушку из списка. Как в фильме «Вечное сияние чистого разума».", "c": "s.flags.deletedGirl"}, {"id": "ab_25", "cat": "absurd", "rar": "epic", "icon": "🧹", "t": "Зачистка следов", "d": "Удалил 3 девушек из списка. ФСБ одобряет конспирацию.", "c": "s.stats.girlsDeleted >= 3"}, {"id": "ab_26", "cat": "absurd", "rar": "rare", "icon": "🎭", "t": "Анонимная муза", "d": "Добавил девушку с именем короче 2 букв или со знаком «?». Шифруешься?", "c": "s.flags.mysteryGirl"}, {"id": "ab_27", "cat": "absurd", "rar": "rare", "icon": "👾", "t": "2D не предают", "d": "Добавил в список имя из аниме/мемов (Аска, Мику, 2B, Настя и т.п. — ладно, кроме Насти).", "c": "s.flags.waifuName"}, {"id": "ab_28", "cat": "absurd", "rar": "common", "icon": "⚙️", "t": "Механик", "d": "Открыл настройки. Проверяешь, где тут кнопка «Выдать девушку»?", "c": "s.flags.openedSettings"}, {"id": "ab_29", "cat": "absurd", "rar": "rare", "icon": "🔁", "t": "Туда-сюда", "d": "Переключился между всеми 5 вкладками за одну сессию. Осматриваешь владения.", "c": "s.flags.visitedAllTabs"}, {"id": "ab_30", "cat": "absurd", "rar": "common", "icon": "📝", "t": "С примечанием", "d": "Оставил текстовую заметку к событию романтики.", "c": "s.flags.addedNote"}, {"id": "ab_31", "cat": "absurd", "rar": "rare", "icon": "📖", "t": "Писатель-прозаик", "d": "Написал заметку длиннее 40 символов. Выговорился приложению, бедняга.", "c": "s.flags.longNote"}, {"id": "ab_32", "cat": "absurd", "rar": "rare", "icon": "🎨", "t": "Смена фильтра", "d": "Переключил фильтр категорий в ачивках 5 раз.", "c": "s.stats.filterClicks >= 5"}, {"id": "ab_33", "cat": "absurd", "rar": "common", "icon": "🏆", "t": "Охотник за трофеями", "d": "Открыл 10 разных ачивок.", "c": "unlockedCount >= 10"}, {"id": "ab_34", "cat": "absurd", "rar": "common", "icon": "🎖️", "t": "Коллекционер", "d": "Открыл 25 ачивок.", "c": "unlockedCount >= 25"}, {"id": "ab_35", "cat": "absurd", "rar": "rare", "icon": "🥇", "t": "Ачивкодрочер", "d": "Открыл 50 ачивок. Платина уже близко.", "c": "unlockedCount >= 50"}, {"id": "ab_36", "cat": "absurd", "rar": "epic", "icon": "💎", "t": "Сотня трофеев", "d": "Открыл 100 ачивок! Больше, чем в половине игр в Steam.", "c": "unlockedCount >= 100"}, {"id": "ab_37", "cat": "absurd", "rar": "legend", "icon": "👑", "t": "Повелитель ачивок", "d": "Открыл 150 ачивок. Тебе реально нечем заняться.", "c": "unlockedCount >= 150"}, {"id": "ab_38", "cat": "absurd", "rar": "cursed", "icon": "🌌", "t": "Платиновый безумец", "d": "Открыл 200+ ачивок. Ты прошёл эту жизнь на 100%.", "c": "unlockedCount >= 200"}, {"id": "ab_39", "cat": "absurd", "rar": "rare", "icon": "💘", "t": "День Святого Валентина", "d": "Отжался 14 февраля. Самое романтичное свидание — с ламинатом.", "c": "s.flags.doneValentines"}, {"id": "ab_40", "cat": "absurd", "rar": "rare", "icon": "🎄", "t": "Новогодний памп", "d": "Отжался 31 декабря или 1 января. С Новым годом, машина!", "c": "s.flags.doneNewYear"}, {"id": "ab_41", "cat": "absurd", "rar": "rare", "icon": "🌷", "t": "8 марта на полу", "d": "Отжался 8 марта. Праздник у женщин, а страдаешь ты.", "c": "s.flags.doneMarch8"}, {"id": "ab_42", "cat": "absurd", "rar": "rare", "icon": "🎃", "t": "Хэллоуинский кошмар", "d": "Отжался 31 октября. Страшнее тыквы только твоя личная жизнь.", "c": "s.flags.doneHalloween"}, {"id": "ab_43", "cat": "absurd", "rar": "rare", "icon": "🤡", "t": "День дурака", "d": "Отжался 1 апреля. Сам челлендж — лучшая шутка.", "c": "s.flags.doneApril1"}, {"id": "ab_44", "cat": "absurd", "rar": "common", "icon": "🌅", "t": "Воскресный грешник", "d": "Отжался в воскресенье. Вместо церкви — храм железа.", "c": "s.flags.doneSunday"}, {"id": "ab_45", "cat": "absurd", "rar": "common", "icon": "😩", "t": "Тяжёлый понедельник", "d": "Отжался в понедельник. Начал неделю как зверь.", "c": "s.flags.doneMonday"}, {"id": "ab_46", "cat": "absurd", "rar": "rare", "icon": "🗓️", "t": "Вся неделя собрана", "d": "Отжимался хотя бы раз в каждый из 7 дней недели (Пн–Вс).", "c": "Object.keys(s.stats.weekdays || {}).length >= 7"}, {"id": "ab_47", "cat": "absurd", "rar": "rare", "icon": "💯", "t": "Идеальная цифра", "d": "Закончил день так, чтобы общий счётчик был кратен 100 (и > 0).", "c": "s.totalReps > 0 && s.totalReps % 100 === 0"}, {"id": "ab_48", "cat": "absurd", "rar": "epic", "icon": "🎰", "t": "Три одинаковые", "d": "Общий счётчик попал на красивое число (111, 222, 333, 444, 555, 777, 888, 999).", "c": "s.flags.repdigits"}, {"id": "ab_49", "cat": "absurd", "rar": "rare", "icon": "🎯", "t": "Снайпер цикла", "d": "Стоишь на 9/10 днях цикла. Завтра прилетит +4!", "c": "s.cycleDay === 9"}, {"id": "ab_50", "cat": "absurd", "rar": "cursed", "icon": "🧨", "t": "Бомба на 9-м дне", "d": "Словил сброс ровно на 9/10 дне цикла. Почти дотерпел, ха-ха!", "c": "s.flags.nerfOnDay9"}, {"id": "m_1", "cat": "motivation", "rar": "common", "icon": "🌱", "t": "Первый шаг — самый главный", "d": "Пока другие только думают начать с понедельника, ты уже на полу.", "c": "s.totalDaysDone >= 1"}, {"id": "m_2", "cat": "motivation", "rar": "common", "icon": "🧭", "t": "Курс взят", "d": "5 дней позади. Смешной челлендж незаметно превращается в стержень.", "c": "s.totalDaysDone >= 5"}, {"id": "m_3", "cat": "motivation", "rar": "common", "icon": "⚡", "t": "Ты сильнее вчерашнего себя", "d": "Вышел на норму 9+. Вспомни, как начинал с одного раза.", "c": "s.maxNorm >= 9"}, {"id": "m_4", "cat": "motivation", "rar": "rare", "icon": "🔥", "t": "Дисциплина бьёт мотивацию", "d": "Продержался 2 недели подряд. Мотивация сдохла на 4-й день, осталась воля.", "c": "s.maxStreak >= 14"}, {"id": "m_5", "cat": "motivation", "rar": "rare", "icon": "🏔️", "t": "Вершина близко", "d": "Норма 25+ и стрик 20+. Ты уже в топ-10% по упорству.", "c": "s.maxNorm >= 25 && s.maxStreak >= 20"}, {"id": "m_6", "cat": "motivation", "rar": "rare", "icon": "🦁", "t": "Не сломался", "d": "После романтического сброса всё равно закрыл норму в тот же день.", "c": "s.flags.doneAfterRomanceSameDay"}, {"id": "m_7", "cat": "motivation", "rar": "epic", "icon": "⚔️", "t": "Феникс", "d": "Упал по норме ниже 10, а потом снова поднялся выше 30. Вот это характер!", "c": "s.flags.phoenixRise"}, {"id": "m_8", "cat": "motivation", "rar": "legend", "icon": "👑", "t": "Легендарный Феникс", "d": "Упал до 1 (через отношения или сбросы) и снова дошёл до 50+. Уважение без иронии.", "c": "s.flags.legendPhoenix"}, {"id": "m_9", "cat": "motivation", "rar": "rare", "icon": "🛡️", "t": "Без оправданий", "d": "Отжался даже в день, когда болел. Упрямство уровня титана.", "c": "s.flags.doneWhileSick"}, {"id": "m_10", "cat": "motivation", "rar": "epic", "icon": "💎", "t": "Алмаз под давлением", "d": "Сделал 2 500 отжиманий за всё время. Руки помнят каждый раз.", "c": "s.totalReps >= 2500"}, {"id": "m_11", "cat": "motivation", "rar": "epic", "icon": "🚀", "t": "Не остановить", "d": "Стрик 40 дней. Ни погода, ни настроение тебя не сбили.", "c": "s.maxStreak >= 40"}, {"id": "m_12", "cat": "motivation", "rar": "legend", "icon": "🌟", "t": "Пример для других", "d": "Поделился карточкой статистики при норме 30+. Пусть друзья тоже начнут.", "c": "s.flags.openedShare && s.maxNorm >= 30"}, {"id": "m_13", "cat": "motivation", "rar": "rare", "icon": "⚖️", "t": "Честный путь", "d": "Дошёл до нормы 25+ без единого использования отмены или симуляции.", "c": "s.maxNorm >= 25 && !s.flags.usedSim && !s.flags.usedUndo"}, {"id": "m_14", "cat": "motivation", "rar": "epic", "icon": "🕊️", "t": "Чистый лист", "d": "Дошёл до нормы 50+ абсолютно честно (0 симуляций, 0 отмен).", "c": "s.maxNorm >= 50 && !s.flags.usedSim && !s.flags.usedUndo"}, {"id": "m_15", "cat": "motivation", "rar": "legend", "icon": "🏛️", "t": "Святой хардкор", "d": "Дошёл до 100+ отжиманий в день с округлением ВВЕРХ и без читов.", "c": "s.maxNorm >= 100 && s.rounding === 'ceil' && !s.flags.usedSim"}, {"id": "m_16", "cat": "motivation", "rar": "common", "icon": "🤜", "t": "Маленькие победы", "d": "Закрыл 3 дня подряд после того, как сбросился. Главное — не бросать.", "c": "s.totalRomanceHits >= 1 && s.streak >= 3"}, {"id": "m_17", "cat": "motivation", "rar": "rare", "icon": "🧱", "t": "Кирпич за кирпичом", "d": "Выполнил 25 дней. Тело уже меняется, даже если ты не замечаешь.", "c": "s.totalDaysDone >= 25"}, {"id": "m_18", "cat": "motivation", "rar": "epic", "icon": "🌊", "t": "Неудержимая волна", "d": "Выполнил 75 дней. Ты превратил мем в реальную силу.", "c": "s.totalDaysDone >= 75"}, {"id": "m_19", "cat": "motivation", "rar": "legend", "icon": "☀️", "t": "Человек-кремень", "d": "Выполнил 150 дней. Любая будущая девушка выиграет в лотерею.", "c": "s.totalDaysDone >= 150"}, {"id": "m_20", "cat": "motivation", "rar": "rare", "icon": "🧠", "t": "Контроль над хаосом", "d": "Включил штраф за пропуски и продержался 14 дней без единого штрафа.", "c": "s.skipMode === 'penalty' && s.maxStreak >= 14"}, {"id": "m_21", "cat": "motivation", "rar": "common", "icon": "💪", "t": "Разогрев окончен", "d": "Закрыл первый подход с помощью кликера подходов.", "c": "s.flags.completedViaClicker"}, {"id": "m_22", "cat": "motivation", "rar": "rare", "icon": "🔥", "t": "Больше, чем вчера", "d": "Побил собственный рекорд дневной нормы после того, как однажды уже падал.", "c": "s.flags.beatOldRecord"}, {"id": "m_23", "cat": "motivation", "rar": "epic", "icon": "🏅", "t": "Мастер рекордов", "d": "Обновил рекорд дневной нормы 10 раз.", "c": "s.stats.recordBreaks >= 10"}, {"id": "m_24", "cat": "motivation", "rar": "legend", "icon": "🏆", "t": "Вечный прогресс", "d": "Обновил рекорд дневной нормы 25 раз.", "c": "s.stats.recordBreaks >= 25"}, {"id": "m_25", "cat": "motivation", "rar": "common", "icon": "🌅", "t": "Утро чемпиона", "d": "Закрыл норму до 10 утра. День уже прожит не зря.", "c": "s.flags.doneMorning"}, {"id": "m_26", "cat": "motivation", "rar": "rare", "icon": "🗓️", "t": "Идеальная неделя", "d": "7 дней подряд, ни одного пропуска и ни одной болезни.", "c": "s.maxStreak >= 7"}, {"id": "m_27", "cat": "motivation", "rar": "epic", "icon": "💎", "t": "Месяц стали", "d": "30 дней подряд с нормой выше 20.", "c": "s.streak >= 30 && s.norm >= 20"}, {"id": "m_28", "cat": "motivation", "rar": "legend", "icon": "⚡", "t": "Полная трансформация", "d": "Суммарно 15 000 отжиманий и норма 80+. Ты стал другим человеком.", "c": "s.totalReps >= 15000 && s.maxNorm >= 80"}, {"id": "m_29", "cat": "motivation", "rar": "rare", "icon": "❤️", "t": "Здоровый баланс", "d": "Был в отношениях, пережил расставание и не бросил спорт.", "c": "s.totalBreakups >= 1 && s.streak >= 7"}, {"id": "m_30", "cat": "motivation", "rar": "epic", "icon": "🦅", "t": "Свободный полёт", "d": "Дошёл до 10-го ранга в таблице рангов.", "c": "rankIdx >= 10"}, {"id": "m_31", "cat": "motivation", "rar": "legend", "icon": "👑", "t": "Элита пантеона", "d": "Дошёл до 25-го ранга в таблице рангов.", "c": "rankIdx >= 25"}, {"id": "m_32", "cat": "motivation", "rar": "cursed", "icon": "🌌", "t": "Вершина мироздания", "d": "Дошёл до 40-го ранга. Ты перерос этот челлендж.", "c": "rankIdx >= 40"}, {"id": "ex_1", "cat": "absurd", "rar": "common", "icon": "🧂", "t": "Слёзы в пол", "d": "Выполнил отжимания при активном дебаффе «Эмоциональный урон».", "c": "s.flags.doneUnderRomanceDebuff"}, {"id": "ex_2", "cat": "dark", "rar": "rare", "icon": "🎭", "t": "Двуличный", "d": "Сменил режим округления с ВВЕРХ сразу на ВНИЗ. Хватило ненадолго.", "c": "s.flags.ceilToFloor"}, {"id": "ex_3", "cat": "motivation", "rar": "rare", "icon": "🔥", "t": "Проснулась совесть", "d": "Сменил округление с ВНИЗ на ВВЕРХ. Вот это мужской поступок!", "c": "s.flags.floorToCeil"}, {"id": "ex_4", "cat": "romance", "rar": "rare", "icon": "🤡", "t": "Опять она", "d": "Записал два сброса подряд на одну и ту же девушку.", "c": "s.flags.sameGirlTwiceInRow"}, {"id": "ex_5", "cat": "romance", "rar": "epic", "icon": "⛓️", "t": "Стокгольмский синдром", "d": "Записал 4 сброса подряд на ОДНУ и ту же девушку без перерыва на других.", "c": "s.flags.sameGirlFourInRow"}, {"id": "ex_6", "cat": "dark", "rar": "common", "icon": "📱", "t": "Ночной сталкер", "d": "Открыл вкладку «Девушки» после полуночи. Скучаешь?", "c": "s.flags.girlsTabAtNight"}, {"id": "ex_7", "cat": "absurd", "rar": "rare", "icon": "🔋", "t": "Батарейка садится", "d": "Отжимаешься вечером, когда норма больше 20. Энергетик ещё держит?", "c": "s.flags.eveningBigNorm"}, {"id": "ex_8", "cat": "volume", "rar": "common", "icon": "🍕", "t": "Сжёг кусок пиццы", "d": "Сделал 300 отжиманий суммарно. Можно ещё один кусок.", "c": "s.totalReps >= 300"}, {"id": "ex_9", "cat": "volume", "rar": "rare", "icon": "🍔", "t": "Сжёг бургер-комбо", "d": "Сделал 1 500 отжиманий суммарно. Калории плачут.", "c": "s.totalReps >= 1500"}, {"id": "ex_10", "cat": "volume", "rar": "epic", "icon": "🐄", "t": "Поднял корову", "d": "Сделал 4 000 отжиманий. По суммарной работе это стадо.", "c": "s.totalReps >= 4000"}, {"id": "ex_11", "cat": "streak", "rar": "common", "icon": "🎲", "t": "Пятак подряд", "d": "5 дней подряд без сбоев.", "c": "s.maxStreak >= 5"}, {"id": "ex_12", "cat": "streak", "rar": "rare", "icon": "🍀", "t": "Счастливая тринашка", "d": "13 дней подряд. Суеверия не работают против мышц.", "c": "s.maxStreak >= 13"}, {"id": "ex_13", "cat": "streak", "rar": "epic", "icon": "🧨", "t": "Пятьдесят подряд", "d": "50 дней подряд! Полпути к легендарной сотне.", "c": "s.maxStreak >= 50"}, {"id": "ex_14", "cat": "dark", "rar": "rare", "icon": "📉", "t": "Американская горка", "d": "График за историю падал (сброс/болезнь) минимум 5 раз.", "c": "(s.totalRomanceHits + s.totalSickHits + s.totalRelationships) >= 5"}, {"id": "ex_15", "cat": "dark", "rar": "cursed", "icon": "🎢", "t": "Кардиограмма мертвеца", "d": "График падал минимум 15 раз. Но ты всё ещё здесь!", "c": "(s.totalRomanceHits + s.totalSickHits + s.totalRelationships) >= 15"}, {"id": "ex_16", "cat": "absurd", "rar": "common", "icon": "👀", "t": "Подглядываешь?", "d": "Отфильтровал ачивки по «Закрытые», чтобы узнать, как их зафармить.", "c": "s.flags.viewedLocked"}, {"id": "ex_17", "cat": "absurd", "rar": "common", "icon": "👑", "t": "Нарцисс", "d": "Отфильтровал ачивки по «Открытые», чтобы полюбоваться собой.", "c": "s.flags.viewedUnlocked"}, {"id": "ex_18", "cat": "dark", "rar": "cursed", "icon": "☠️", "t": "Любитель жести", "d": "Открыл фильтр «Чёрный юмор». Одобряем вкус.", "c": "s.flags.viewedDark"}, {"id": "ex_19", "cat": "romance", "rar": "common", "icon": "💌", "t": "Романтик в душе", "d": "Открыл фильтр ачивок «Романтика».", "c": "s.flags.viewedRomance"}, {"id": "ex_20", "cat": "absurd", "rar": "rare", "icon": "🔄", "t": "Второй шанс", "d": "Очистил или обновил заметку / добавил 2-ю девушку в один день.", "c": "s.stats.girlsAddedToday >= 2"}];
+const STORAGE_KEY = "pushup_challenge_v2_state";
+
+/* === HELPERS === */
+function esc(str){
+  return String(str==null?"":str)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function localDateStr(d){
+  const dt = d ? new Date(d) : new Date();
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth()+1).padStart(2,"0");
+  const day = String(dt.getDate()).padStart(2,"0");
+  return y+"-"+m+"-"+day;
+}
+function addDays(dateStr, n){
+  const p = dateStr.split("-").map(Number);
+  const d = new Date(p[0], p[1]-1, p[2]);
+  d.setDate(d.getDate()+n);
+  return localDateStr(d);
+}
+function fmtDate(dateStr){
+  if(!dateStr) return "";
+  const p = dateStr.split("-");
+  const months = ["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
+  return parseInt(p[2],10)+" "+months[parseInt(p[1],10)-1];
+}
+function applyRound(val, mode){
+  let r = mode==="floor" ? Math.floor(val) : mode==="ceil" ? Math.ceil(val) : Math.round(val);
+  return Math.max(1, r);
+}
+function getRank(norm){
+  let idx = 0;
+  for(let i=0;i<RANKS.length;i++){
+    if(norm >= RANKS[i].min) idx = i;
+  }
+  return {idx, ...RANKS[idx], next: RANKS[idx+1] || null};
+}
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+
+/* === DEFAULT STATE === */
+function makeDefaultState(){
+  const today = localDateStr();
+  return {
+    v: 2,
+    startDate: today,
+    simOffsetDays: 0,
+    norm: 1,
+    maxNorm: 1,
+    cycleDay: 0,
+    inRelationship: false,
+    relGirlId: null,
+    relStartDate: null,
+    rounding: "round", // round | floor | ceil
+    skipMode: "none",  // none | penalty
+    penaltyDebt: 0,
+    lastDoneDate: null,
+    clickerCount: 0,
+    clickerOpen: false,
+    streak: 0,
+    maxStreak: 0,
+    cleanStreak: 0,
+    maxCleanStreak: 0,
+    totalDaysDone: 0,
+    totalReps: 0,
+    maxSingleDayReps: 0,
+    levelUps: 0,
+    totalRomanceHits: 0,
+    totalSickHits: 0,
+    totalSkips: 0,
+    totalRelationships: 0,
+    totalBreakups: 0,
+    debuff: null, // {type, text, until}
+    girls: [], // {id, name, hits, dated, lastHitDate}
+    dayMap: {}, // YYYY-MM-DD -> {status:'done'|'rom'|'sick'|'rel'|'skip', reps:0, norm:1, note:''}
+    chartPoints: [{date: today, norm: 1, type: "start", label: "Старт челленджа"}],
+    history: [{id: uid(), date: today, ts: Date.now(), type: "start", title: "Старт челленджа", sub: "Начинаем с 1 отжимания. Удачи, боец.", delta: "1"}],
+    unlocked: {}, // id -> YYYY-MM-DD
+    flags: {},
+    stats: {
+      undoCount:0, simCount:0, achTabOpens:0, chartTabOpens:0,
+      daysAtNorm1:0, roundingChanges:0, clickerTaps:0,
+      doneRageTaps:0, heroTaps:0, logoTaps:0, girlsDeleted:0,
+      filterClicks:0, recordBreaks:0, weekdays:{},
+      lastRomanceGirlId:null, sameGirlStreak:0,
+      lastNerfDates:[], girlsAddedDate:null, girlsAddedToday:0,
+      todayRomanceCount:0, todayRomanceDate:null, todayRomanceGirls:[],
+      todaySickCount:0, todaySickDate:null,
+      lastLevelUpDate:null, droppedLow:false, droppedToOne:false
+    },
+    undoStack: []
+  };
+}
+
+let state = loadState();
+let activeTab = "home";
+let achFilter = "all";
+let achSearch = "";
+let selectedChartIdx = null;
+let selectedCalDate = null;
+let visitedTabs = new Set(["home"]);
+
+function currentDate(){
+  return addDays(localDateStr(), state.simOffsetDays || 0);
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return makeDefaultState();
+    const parsed = JSON.parse(raw);
+    const def = makeDefaultState();
+    const merged = Object.assign(def, parsed);
+    merged.flags = Object.assign({}, def.flags, parsed.flags || {});
+    merged.stats = Object.assign({}, def.stats, parsed.stats || {});
+    merged.unlocked = parsed.unlocked || {};
+    merged.dayMap = parsed.dayMap || {};
+    merged.girls = parsed.girls || [];
+    merged.chartPoints = (parsed.chartPoints && parsed.chartPoints.length) ? parsed.chartPoints : def.chartPoints;
+    merged.history = parsed.history || def.history;
+    merged.undoStack = parsed.undoStack || [];
+    return merged;
+  }catch(e){
+    return makeDefaultState();
+  }
+}
+
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }catch(e){}
+}
+
+function pushUndo(){
+  const snap = JSON.parse(JSON.stringify(state));
+  snap.undoStack = [];
+  state.undoStack = (state.undoStack || []).slice(-7);
+  state.undoStack.push(snap);
+}
+
+function undoLast(){
+  if(!state.undoStack || !state.undoStack.length){
+    showToast("Нечего отменять","Стек отмены пуст.");
+    return;
+  }
+  const prev = state.undoStack.pop();
+  const keepUndoCount = (state.stats.undoCount || 0) + 1;
+  const keepUnlocked = Object.assign({}, state.unlocked);
+  const stack = state.undoStack;
+  state = prev;
+  state.undoStack = stack;
+  state.unlocked = keepUnlocked;
+  state.flags.usedUndo = true;
+  state.stats.undoCount = keepUndoCount;
+  checkAchievements();
+  saveState();
+  render();
+  showToast("Отменено","Последнее действие откатилось назад.");
+}
+
+/* === TOASTS === */
+function showToast(title, sub, isAch){
+  const wrap = document.getElementById("toastWrap");
+  const el = document.createElement("div");
+  el.className = "toast" + (isAch ? " ach" : "");
+  el.innerHTML = `<div style="font-size:20px">${isAch?"🏆":"⚡"}</div><div><div class="toast-t">${esc(title)}</div>${sub?`<div class="toast-s">${esc(sub)}</div>`:""}</div>`;
+  wrap.appendChild(el);
+  setTimeout(()=>{ el.style.opacity="0"; el.style.transition="opacity .25s"; setTimeout(()=>el.remove(),260); }, isAch?3600:2400);
+}
+
+/* === ACHIEVEMENT ENGINE === */
+const achEvaluators = {};
+for(const a of ACHIEVEMENTS){
+  try{
+    achEvaluators[a.id] = new Function("s","rankIdx","unlockedCount","return !!(" + a.c + ");");
+  }catch(e){
+    achEvaluators[a.id] = () => false;
+  }
+}
+
+function checkAchievements(silent){
+  const r = getRank(state.maxNorm);
+  let newly = [];
+  let changed = true;
+  let guard = 0;
+  while(changed && guard < 4){
+    changed = false; guard++;
+    const uCount = Object.keys(state.unlocked).length;
+    for(const a of ACHIEVEMENTS){
+      if(state.unlocked[a.id]) continue;
+      let ok = false;
+      try{ ok = achEvaluators[a.id](state, r.idx, uCount); }catch(e){}
+      if(ok){
+        state.unlocked[a.id] = currentDate();
+        newly.push(a);
+        changed = true;
+      }
+    }
+  }
+  if(!silent && newly.length){
+    newly.slice(0,3).forEach((a,i)=>{
+      setTimeout(()=>showToast("Ачивка: "+a.icon+" "+a.t, a.d, true), i*650);
+    });
+    if(newly.length > 3){
+      setTimeout(()=>showToast("И ещё +"+(newly.length-3)+" ачивок!","Загляни во вкладку Ачивки.", true), 2100);
+    }
+  }
+}
+
+function setDebuff(type, text){
+  state.debuff = {type, text, until: Date.now() + 24*3600*1000};
+}
+
+function activeDebuff(){
+  if(state.inRelationship){
+    const g = state.girls.find(x=>x.id===state.relGirlId);
+    return {type:"rel", text:"💍 В плену любви" + (g?" ("+g.name+")":"") + " — челлендж на паузе"};
+  }
+  if(state.debuff && state.debuff.until > Date.now()) return state.debuff;
+  return null;
+}
+
+function addChartPoint(date, norm, type, label){
+  state.chartPoints.push({date, norm, type, label});
+  if(state.chartPoints.length > 365) state.chartPoints = state.chartPoints.slice(-365);
+}
+
+function addHistory(type, title, sub, delta){
+  state.history.unshift({
+    id: uid(), date: currentDate(), ts: Date.now(), type, title, sub, delta
+  });
+  if(state.history.length > 400) state.history = state.history.slice(0,400);
+}
+
+function trackNerfDate(dateStr){
+  state.stats.lastNerfDates = (state.stats.lastNerfDates || []).slice(-5);
+  state.stats.lastNerfDates.push(dateStr);
+  if(state.stats.lastNerfDates.length >= 3){
+    const a = state.stats.lastNerfDates[state.stats.lastNerfDates.length-3];
+    const b = state.stats.lastNerfDates[state.stats.lastNerfDates.length-1];
+    const d1 = new Date(a), d2 = new Date(b);
+    if((d2 - d1)/(86400000) <= 3) state.flags.tripleNerf3Days = true;
+  }
+}
+
+/* === CORE ACTIONS === */
+function completeToday(viaClicker){
+  const today = currentDate();
+  if(state.inRelationship){
+    showToast("Ты в отношениях!","Челлендж на паузе. Заверши отношения, если хочешь вернуться.");
+    return;
+  }
+  if(state.lastDoneDate === today){
+    state.stats.doneRageTaps = (state.stats.doneRageTaps || 0) + 1;
+    checkAchievements();
+    saveState();
+    showToast("На сегодня уже хватит!","Отдыхай, следующая норма завтра.");
+    return;
+  }
+  pushUndo();
+  const debt = state.penaltyDebt || 0;
+  const reps = state.norm + debt;
+  if(debt > 0){
+    state.flags.paidPenalty = true;
+    state.penaltyDebt = 0;
+  }
+  if(viaClicker) state.flags.completedViaClicker = true;
+  if(state.norm === 1) state.stats.daysAtNorm1 = (state.stats.daysAtNorm1 || 0) + 1;
+
+  // Time-based & calendar Easter eggs
+  const now = new Date();
+  const hr = now.getHours(), mn = now.getMinutes();
+  if(hr >= 0 && hr < 5) state.flags.doneAtNight = true;
+  if(hr === 3) state.flags.doneAt3am = true;
+  if(hr >= 5 && hr < 7) state.flags.doneEarly = true;
+  if(hr < 10) state.flags.doneMorning = true;
+  if(hr === 23 && mn >= 30) state.flags.doneLastMinute = true;
+  if(now.getDay() === 5 && hr >= 20) state.flags.doneFridayNight = true;
+  if(hr >= 19 && state.norm >= 20) state.flags.eveningBigNorm = true;
+
+  const dp = today.split("-").map(Number);
+  const dtObj = new Date(dp[0], dp[1]-1, dp[2]);
+  const wd = dtObj.getDay();
+  state.stats.weekdays = state.stats.weekdays || {};
+  state.stats.weekdays[wd] = true;
+  if(wd === 0) state.flags.doneSunday = true;
+  if(wd === 1) state.flags.doneMonday = true;
+  if(dp[1]===12 || dp[1]===1 || dp[1]===2) state.flags.winterPushup = true;
+  if(dp[1]>=6 && dp[1]<=8) state.flags.summerPushup = true;
+  if(dp[1]===2 && dp[2]===14) state.flags.doneValentines = true;
+  if((dp[1]===12 && dp[2]===31)||(dp[1]===1 && dp[2]===1)) state.flags.doneNewYear = true;
+  if(dp[1]===3 && dp[2]===8) state.flags.doneMarch8 = true;
+  if(dp[1]===10 && dp[2]===31) state.flags.doneHalloween = true;
+  if(dp[1]===4 && dp[2]===1) state.flags.doneApril1 = true;
+
+  // Comeback / same day checks
+  const prevDay = addDays(today, -1);
+  if(state.dayMap[prevDay] && state.dayMap[prevDay].status === "skip") state.flags.comebackAfterSkip = true;
+  if(state.stats.todaySickDate === today) state.flags.doneWhileSick = true;
+  if(state.stats.todayRomanceDate === today) state.flags.doneAfterRomanceSameDay = true;
+  if(state.debuff && state.debuff.type === "romance" && state.debuff.until > Date.now()) state.flags.doneUnderRomanceDebuff = true;
+
+  state.lastDoneDate = today;
+  state.clickerCount = 0;
+  state.totalDaysDone += 1;
+  state.totalReps += reps;
+  if(reps > state.maxSingleDayReps) state.maxSingleDayReps = reps;
+
+  // Repdigits check
+  if(/^(111|222|333|444|555|666|777|888|999|1111|2222|3333|4444|5555)$/.test(String(state.totalReps))){
+    state.flags.repdigits = true;
+  }
+
+  state.streak += 1;
+  if(state.streak > state.maxStreak) state.maxStreak = state.streak;
+  state.cleanStreak += 1;
+  if(state.cleanStreak > state.maxCleanStreak) state.maxCleanStreak = state.cleanStreak;
+
+  state.cycleDay += 1;
+  state.dayMap[today] = {status: "done", reps, norm: state.norm, note: debt ? `Включая +${debt} штраф` : ""};
+
+  let levelUpMsg = "";
+  if(state.cycleDay >= 10){
+    state.cycleDay = 0;
+    const oldNorm = state.norm;
+    state.norm += 4;
+    state.levelUps += 1;
+    state.stats.lastLevelUpDate = today;
+    if(state.norm > state.maxNorm){
+      if(state.totalRomanceHits > 0 || state.totalSickHits > 0 || state.totalRelationships > 0){
+        state.flags.beatOldRecord = true;
+      }
+      state.maxNorm = state.norm;
+      state.stats.recordBreaks = (state.stats.recordBreaks || 0) + 1;
+    }
+    if(state.stats.droppedLow && state.norm >= 30) state.flags.phoenixRise = true;
+    if(state.stats.droppedToOne && state.norm >= 50) state.flags.legendPhoenix = true;
+
+    levelUpMsg = ` +4 к норме (${oldNorm} → ${state.norm})!`;
+    setDebuff("lvl", `⚡ Прилив тестостерона: норма выросла до ${state.norm}`);
+    addChartPoint(today, state.norm, "levelup", `10 дней пройдено! Норма → ${state.norm}`);
+    addHistory("levelup", `Новый цикл! +4 отжимания`, `Выполнено ${reps} раз. С завтра норма ${state.norm}.`, `${oldNorm}→${state.norm}`);
+  } else {
+    addChartPoint(today, state.norm, "done", `Выполнено ${reps} отж. (${state.cycleDay}/10)`);
+    addHistory("done", `Норма выполнена`, `Сделано ${reps} отжиманий. День цикла: ${state.cycleDay}/10.`, `+${reps}`);
+  }
+
+  checkAchievements();
+  saveState();
+  render();
+  showToast("День засчитан!", `Сделано ${reps} отжиманий.${levelUpMsg}`);
+}
+
+function logRomance(girlId, newGirlName, reason, note){
+  const today = currentDate();
+  if(state.inRelationship){
+    showToast("Сначала заверши текущие отношения","Сейчас челлендж на паузе.");
+    return;
+  }
+  pushUndo();
+
+  let girl = null;
+  if(girlId === "__new__"){
+    const nm = (newGirlName || "").trim();
+    if(!nm){ showToast("Введи имя","Назови хоть как-нибудь виновницу нерфа."); return; }
+    girl = createGirlObj(nm);
+  } else {
+    girl = state.girls.find(g => g.id === girlId);
+  }
+  if(!girl){ showToast("Выбери девушку","Укажи, кто нанёс эмоциональный урон."); return; }
+
+  // Reason flags
+  if(reason === "Влюбился") state.flags.usedCrush = true;
+  if(reason === "Сильно привязался") state.flags.usedAttach = true;
+  if(reason === "Френдзона") state.flags.usedFriendzone = true;
+  if(reason === "Расстались") state.flags.usedBreakupEvent = true;
+  if(note && note.trim()){
+    state.flags.addedNote = true;
+    if(note.trim().length > 40) state.flags.longNote = true;
+  }
+
+  // Immunity check (4/4)
+  if(girl.hits >= 4){
+    state.flags.hitImmuneGirl = true;
+    addHistory("immune", `Иммунитет: ${girl.name}`, `${reason}${note?" — "+note:""}. Лимит 4/4 достигнут, норма не упала!`, "0 урона");
+    checkAchievements();
+    saveState();
+    closeModal();
+    render();
+    showToast("🛡️ Иммунитет сработал!", `${girl.name} уже 4/4 — твои мышцы в безопасности.`);
+    return;
+  }
+
+  const oldNorm = state.norm;
+  if(oldNorm === 1) state.flags.romanceAtOne = true;
+  if(state.cycleDay === 9) state.flags.nerfOnDay9 = true;
+  if(girl.dated) state.flags.hitAfterBreakup = true;
+
+  const newNorm = applyRound(oldNorm / 2, state.rounding);
+  const diff = oldNorm - newNorm;
+  if(diff >= 25) state.flags.bigRomanceDrop = true;
+  if(diff >= 50) state.flags.hugeRomanceDrop = true;
+
+  state.norm = newNorm;
+  if(newNorm < 10 && state.maxNorm >= 15) state.stats.droppedLow = true;
+  if(newNorm === 1 && state.maxNorm >= 10) state.stats.droppedToOne = true;
+
+  girl.hits += 1;
+  girl.lastHitDate = today;
+  state.totalRomanceHits += 1;
+  state.cleanStreak = 0;
+
+  // Track same-girl streak
+  if(state.stats.lastRomanceGirlId === girl.id){
+    state.stats.sameGirlStreak = (state.stats.sameGirlStreak || 1) + 1;
+    state.flags.sameGirlTwiceInRow = true;
+    if(state.stats.sameGirlStreak >= 4) state.flags.sameGirlFourInRow = true;
+  } else {
+    state.stats.lastRomanceGirlId = girl.id;
+    state.stats.sameGirlStreak = 1;
+  }
+
+  // Track daily romance hits
+  if(state.stats.todayRomanceDate === today){
+    state.stats.todayRomanceCount += 1;
+    state.flags.doubleRomanceDay = true;
+    if(!(state.stats.todayRomanceGirls || []).includes(girl.id)){
+      state.stats.todayRomanceGirls.push(girl.id);
+      if(state.stats.todayRomanceGirls.length >= 2) state.flags.twoGirlsOneDay = true;
+    }
+  } else {
+    state.stats.todayRomanceDate = today;
+    state.stats.todayRomanceCount = 1;
+    state.stats.todayRomanceGirls = [girl.id];
+  }
+  if(state.stats.todaySickDate === today) state.flags.sickAndRomanceSameDay = true;
+  trackNerfDate(today);
+
+  state.dayMap[today] = {status:"rom", reps: state.dayMap[today]?.reps || 0, norm: newNorm, note: `${girl.name}: ${reason}`};
+  setDebuff("romance", `💔 Эмоциональный урон (${girl.name}): −50% силы`);
+  addChartPoint(today, newNorm, "romance", `${girl.name} (${reason}): ${oldNorm} → ${newNorm}`);
+  addHistory("romance", `Романтика ÷2 — ${girl.name} (${girl.hits}/4)`, `${reason}${note ? ": "+note : ""}`, `${oldNorm}→${newNorm}`);
+
+  checkAchievements();
+  saveState();
+  closeModal();
+  render();
+  showToast("💔 Эмоциональный урон!", `Норма: ${oldNorm} → ${newNorm} (${girl.name}: ${girl.hits}/4)`);
+}
+
+function logSick(note){
+  const today = currentDate();
+  if(state.inRelationship){
+    showToast("Выздоравливай!","Челлендж сейчас и так на паузе из-за отношений.");
+    return;
+  }
+  pushUndo();
+  const oldNorm = state.norm;
+  if(oldNorm === 1) state.flags.sickAtOne = true;
+  if(state.cycleDay === 9) state.flags.nerfOnDay9 = true;
+  if(state.stats.lastLevelUpDate === today) state.flags.sickOnLevelUp = true;
+
+  const newNorm = applyRound(oldNorm / 1.5, state.rounding);
+  if(oldNorm - newNorm >= 30) state.flags.bigSickDrop = true;
+
+  state.norm = newNorm;
+  if(newNorm < 10 && state.maxNorm >= 15) state.stats.droppedLow = true;
+  if(newNorm === 1 && state.maxNorm >= 10) state.stats.droppedToOne = true;
+  state.totalSickHits += 1;
+
+  if(state.stats.todaySickDate === today){
+    state.stats.todaySickCount += 1;
+    state.flags.doubleSickDay = true;
+  } else {
+    state.stats.todaySickDate = today;
+    state.stats.todaySickCount = 1;
+  }
+  if(state.stats.todayRomanceDate === today) state.flags.sickAndRomanceSameDay = true;
+  trackNerfDate(today);
+
+  state.dayMap[today] = {status:"sick", reps: state.dayMap[today]?.reps || 0, norm: newNorm, note: note || "Болезнь ÷1.5"};
+  setDebuff("sick", `🤒 Вирусный дебафф (÷1.5): лечись, боец`);
+  addChartPoint(today, newNorm, "sick", `Заболел: ${oldNorm} → ${newNorm}`);
+  addHistory("sick", "Заболел (÷1.5)", note || "Иммунитет попросил передышку.", `${oldNorm}→${newNorm}`);
+
+  checkAchievements();
+  saveState();
+  closeModal();
+  render();
+  showToast("🤒 Вирусный дебафф", `Норма снижена: ${oldNorm} → ${newNorm}`);
+}
+
+function startRelationship(girlId, newGirlName){
+  const today = currentDate();
+  pushUndo();
+  let girl = null;
+  if(girlId === "__new__"){
+    const nm = (newGirlName || "").trim();
+    if(nm) girl = createGirlObj(nm);
+  } else if(girlId){
+    girl = state.girls.find(g=>g.id===girlId);
+  }
+
+  const oldNorm = state.norm;
+  if(oldNorm >= 50) state.flags.fallFromOlympus = true;
+  if(oldNorm >= 100) state.flags.fallFrom100 = true;
+  if(oldNorm === 1) state.flags.relAtOne = true;
+  if(girl && girl.hits >= 4) state.flags.datedImmuneGirl = true;
+  if(oldNorm >= 10) state.stats.droppedToOne = true;
+
+  state.inRelationship = true;
+  state.relGirlId = girl ? girl.id : null;
+  state.relStartDate = today;
+  if(girl) girl.dated = true;
+  state.norm = 1;
+  state.cycleDay = 0;
+  state.penaltyDebt = 0;
+  state.totalRelationships += 1;
+
+  state.dayMap[today] = {status:"rel", reps: state.dayMap[today]?.reps || 0, norm: 1, note: "Начал отношения" + (girl?" с "+girl.name:"")};
+  addChartPoint(today, 1, "rel", `Отношения${girl?" ("+girl.name+")":""}! Сброс ${oldNorm} → 1`);
+  addHistory("rel", "Начал отношения! 💍", `${girl?"С "+girl.name+". ":""}Норма обнулена до 1, счётчик на паузе.`, `${oldNorm}→1`);
+
+  checkAchievements();
+  saveState();
+  closeModal();
+  render();
+  showToast("💍 Поздравляю!", "Норма обнулена до 1. Наслаждайся, пока можешь!");
+}
+
+function endRelationship(){
+  const today = currentDate();
+  pushUndo();
+  const girl = state.girls.find(g=>g.id===state.relGirlId);
+  if(state.relStartDate === today) state.flags.sameDayBreakup = true;
+  state.inRelationship = false;
+  state.relGirlId = null;
+  state.relStartDate = null;
+  state.totalBreakups += 1;
+  state.norm = 1;
+  state.cycleDay = 0;
+
+  setDebuff("romance", "💔 С возвращением в качалку. Начинаем с 1.");
+  addChartPoint(today, 1, "rel_end", `Расставание${girl?" ("+girl.name+")":""}. Возврат в челлендж`);
+  addHistory("rel_end", "Возврат в челлендж", `${girl?"После отношений с "+girl.name+". ":""}Счётчик снова идёт с 1 отжимания.`, "Старт: 1");
+
+  checkAchievements();
+  saveState();
+  closeModal();
+  render();
+  showToast("С возвращением, солдат", "Пол никуда не делся. Начинаем с 1.");
+}
+
+function logSkip(){
+  const today = currentDate();
+  if(state.inRelationship) return;
+  pushUndo();
+  if(state.streak >= 14) state.flags.brokeBigStreak = true;
+  if(state.streak >= 30) state.flags.brokeHugeStreak = true;
+  state.streak = 0;
+  state.totalSkips += 1;
+  let sub = "Стрик сброшен. День не пошёл в цикл.";
+  if(state.skipMode === "penalty"){
+    state.penaltyDebt = (state.penaltyDebt || 0) + 2;
+    sub = `Стрик сброшен. Штраф: +2 к следующему дню (долг: +${state.penaltyDebt}).`;
+  }
+  state.dayMap[today] = {status:"skip", reps:0, norm:state.norm, note:"Пропуск"};
+  addHistory("skip", "Пропуск дня 🦥", sub, state.skipMode==="penalty" ? "+2 долг" : "Стрик 0");
+  checkAchievements();
+  saveState();
+  closeModal();
+  render();
+  showToast("Пропуск записан", sub);
+}
+
+function createGirlObj(name){
+  const today = currentDate();
+  const g = {id: uid(), name: name.trim(), hits: 0, dated: false, lastHitDate: null};
+  state.girls.unshift(g);
+  if(g.name.length <= 1 || g.name.includes("?")) state.flags.mysteryGirl = true;
+  if(/(аска|мику|рей|2b|макима|пауэр|хината|сакура|эмилия|рем|тян|вайфу|zero|miku|asuka)/i.test(g.name)){
+    state.flags.waifuName = true;
+  }
+  if(state.stats.girlsAddedDate === today){
+    state.stats.girlsAddedToday = (state.stats.girlsAddedToday || 0) + 1;
+  } else {
+    state.stats.girlsAddedDate = today;
+    state.stats.girlsAddedToday = 1;
+  }
+  return g;
+}
+
+function deleteGirl(id){
+  pushUndo();
+  state.girls = state.girls.filter(g=>g.id!==id);
+  if(state.relGirlId === id) state.relGirlId = null;
+  state.flags.deletedGirl = true;
+  state.stats.girlsDeleted = (state.stats.girlsDeleted || 0) + 1;
+  checkAchievements();
+  saveState();
+  render();
+  showToast("Удалено","Запись стерта из базы.");
+}
+
+function simulateNextDay(){
+  state.simOffsetDays = (state.simOffsetDays || 0) + 1;
+  state.flags.usedSim = true;
+  state.stats.simCount = (state.stats.simCount || 0) + 1;
+  checkAchievements();
+  saveState();
+  render();
+  showToast("Время промотано", "Текущая дата: " + fmtDate(currentDate()));
+}
+
+/* === RENDERERS === */
+function render(){
+  document.getElementById("streakPill").textContent = "🔥 " + state.streak + " дн.";
+  document.querySelectorAll(".nb").forEach(b=>b.classList.toggle("active", b.dataset.tab===activeTab));
+  const app = document.getElementById("app");
+  if(activeTab==="home") app.innerHTML = renderHome();
+  else if(activeTab==="chart") app.innerHTML = renderChartTab();
+  else if(activeTab==="girls") app.innerHTML = renderGirlsTab();
+  else if(activeTab==="ach") app.innerHTML = renderAchTab();
+  else if(activeTab==="history") app.innerHTML = renderHistoryTab();
+  bindTabEvents();
+}
+
+function renderHome(){
+  const today = currentDate();
+  const doneToday = state.lastDoneDate === today;
+  const r = getRank(state.norm);
+  const deb = activeDebuff();
+  const target = state.norm + (state.penaltyDebt || 0);
+  const pct = Math.min(100, (state.cycleDay / 10) * 100);
+  const uCount = Object.keys(state.unlocked).length;
+
+  let debHtml = "";
+  if(deb){
+    const cls = deb.type==="romance"?"debuff-romance":deb.type==="sick"?"debuff-sick":deb.type==="rel"?"debuff-rel":"debuff-lvl";
+    debHtml = `<div class="debuff-bar ${cls}"><span>${esc(deb.text)}</span></div>`;
+  }
+
+  let dots = "";
+  for(let i=0;i<10;i++) dots += `<div class="prog-dot ${i<state.cycleDay?"on":""}"></div>`;
+
+  let mainBtn = "";
+  if(state.inRelationship){
+    mainBtn = `<button class="btn-main rel-btn" id="endRelBtn">💔 Отношения закончились (вернуться)</button>`;
+  } else if(doneToday){
+    mainBtn = `<button class="btn-main done" id="doneBtn">✓ Выполнено сегодня (${target})</button>`;
+  } else {
+    mainBtn = `<button class="btn-main" id="doneBtn">⚡ Выполнено сегодня${state.penaltyDebt?` (${state.norm}+${state.penaltyDebt})`:""}</button>`;
+  }
+
+  let clickerHtml = "";
+  if(!state.inRelationship && !doneToday){
+    clickerHtml = `
+      <button class="clicker-toggle" id="toggleClickerBtn">
+        ${state.clickerOpen ? "▲ Скрыть счётчик подходов" : "▼ Считать по подходам (" + state.clickerCount + "/" + target + ")"}
+      </button>
+      <div class="clicker-box ${state.clickerOpen?"":"hide"}">
+        <div class="clicker-val"><span>${state.clickerCount}</span> / ${target} отжиманий</div>
+        <div class="clicker-btns">
+          <button class="c-btn" data-add="1">+1</button>
+          <button class="c-btn" data-add="5">+5</button>
+          <button class="c-btn" data-add="10">+10</button>
+          <button class="c-btn" data-add="15">+15</button>
+          <button class="c-btn" data-add="reset">↺</button>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    ${debHtml}
+    <section class="hero ${state.inRelationship?"in-rel":""}">
+      <button class="rank-badge" id="openRanksBtn">
+        <span>${r.icon}</span>
+        <span>${esc(r.name)}</span>
+        <span style="color:var(--dim);font-weight:600">▸</span>
+      </button>
+      <div class="hero-num" id="heroNum">${state.inRelationship ? "1" : target}</div>
+      <div class="hero-sub">
+        ${state.inRelationship
+          ? "Отношения активны — норма сброшена до 1"
+          : (state.penaltyDebt
+              ? `База ${state.norm} + штраф ${state.penaltyDebt} • ${fmtDate(today)}`
+              : `отжиманий на ${fmtDate(today)}`)}
+      </div>
+      <div class="rank-quote">«${esc(r.desc)}»</div>
+      ${!state.inRelationship ? `
+        <div class="prog-head">
+          <span>До +4 отжиманий</span>
+          <span>${state.cycleDay} / 10 дн.</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+        <div class="prog-steps">${dots}</div>
+      ` : ""}
+      ${mainBtn}
+      ${clickerHtml}
+    </section>
+
+    ${!state.inRelationship ? `
+      <section class="act-grid">
+        <button class="act-btn act-pink" id="romBtn">
+          <div class="ab-top"><span>Романтика</span><span>÷2</span></div>
+          <div class="ab-sub">Влюбился / привязался (до 4/4)</div>
+        </button>
+        <button class="act-btn act-yellow" id="sickBtn">
+          <div class="ab-top"><span>Заболел</span><span>÷1.5</span></div>
+          <div class="ab-sub">Смягчить норму по болезни</div>
+        </button>
+        <button class="act-btn act-purple" id="relBtn">
+          <div class="ab-top"><span>Отношения</span><span>→ 1</span></div>
+          <div class="ab-sub">Обнулить до 1 и на паузу</div>
+        </button>
+        <button class="act-btn act-gray" id="skipBtn">
+          <div class="ab-top"><span>Пропуск</span><span>🦥</span></div>
+          <div class="ab-sub">${state.skipMode==="penalty"?"Сброс стрика +2 штраф":"Сброс стрика без штрафа"}</div>
+        </button>
+      </section>
+    ` : ""}
+
+    <section class="mini-grid">
+      <div class="mini-stat">
+        <div class="mini-v" style="color:var(--green)">${state.totalReps}</div>
+        <div class="mini-l">Всего отжался</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-v" style="color:var(--yellow)">${state.maxNorm}</div>
+        <div class="mini-l">Рекорд нормы</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-v" style="color:var(--blue)">${uCount}/${ACHIEVEMENTS.length}</div>
+        <div class="mini-l">Ачивок</div>
+      </div>
+    </section>
+
+    <button class="btn-full sec" id="homeShareBtn" style="margin-top:0">📸 Сделать карточку для скриншота</button>
+  `;
+}
+
+function renderChartTab(){
+  const pts = state.chartPoints || [];
+  const maxVal = Math.max(10, ...pts.map(p=>p.norm));
+  const W = Math.max(320, pts.length * 28);
+  const H = 195;
+  const padL = 32, padR = 16, padT = 16, padB = 26;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const coords = pts.map((p, i)=>{
+    const x = pts.length === 1 ? padL + plotW/2 : padL + (i / (pts.length-1)) * plotW;
+    const y = padT + plotH - (p.norm / maxVal) * plotH;
+    return {x, y, p, i};
+  });
+
+  const linePath = coords.map((c,i)=>(i===0?"M":"L")+c.x.toFixed(1)+","+c.y.toFixed(1)).join(" ");
+  const areaPath = coords.length > 1
+    ? `${linePath} L${coords[coords.length-1].x.toFixed(1)},${(padT+plotH).toFixed(1)} L${coords[0].x.toFixed(1)},${(padT+plotH).toFixed(1)} Z`
+    : "";
+
+  const colorMap = {
+    start:"#9494a8", done:"#10b981", levelup:"#34d399",
+    romance:"#f43f5e", sick:"#f59e0b", rel:"#a855f7", rel_end:"#c084fc"
+  };
+
+  let gridSvg = "";
+  for(let g=0;g<=4;g++){
+    const val = Math.round((maxVal/4)*g);
+    const y = padT + plotH - (g/4)*plotH;
+    gridSvg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#272733" stroke-dasharray="3 3"/>`;
+    gridSvg += `<text x="${padL-6}" y="${y+4}" text-anchor="end" fill="#636378" font-size="10">${val}</text>`;
+  }
+
+  let dotsSvg = coords.map(c=>{
+    const col = colorMap[c.p.type] || "#10b981";
+    const sel = selectedChartIdx === c.i;
+    return `<circle class="ch-pt" data-ci="${c.i}" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${sel?7:4.8}" fill="${col}" stroke="${sel?"#fff":"#09090b"}" stroke-width="2" style="cursor:pointer"/>`;
+  }).join("");
+
+  const curPt = selectedChartIdx != null && pts[selectedChartIdx] ? pts[selectedChartIdx] : pts[pts.length-1];
+
+  // Forecast calculation
+  function forecastIn(days){
+    const total = state.cycleDay + days;
+    return state.norm + Math.floor(total / 10) * 4;
+  }
+  const f30 = forecastIn(30), f90 = forecastIn(90), f180 = forecastIn(180), f365 = forecastIn(365);
+  if(f365 >= 100 && !state.flags.sawBigForecast){
+    state.flags.sawBigForecast = true;
+    checkAchievements();
+    saveState();
+  }
+
+  // Heatmap (last 70 days = 5 rows x 14 cols)
+  const today = currentDate();
+  let cells = "";
+  for(let off=69; off>=0; off--){
+    const dStr = addDays(today, -off);
+    const rec = state.dayMap[dStr];
+    const st = rec ? rec.status : "";
+    const cls = st==="done"?"hm-done":st==="rom"?"hm-rom":st==="sick"?"hm-sick":st==="rel"?"hm-rel":st==="skip"?"hm-skip":"";
+    const isT = dStr === today ? " hm-today" : "";
+    cells += `<div class="hm-cell ${cls}${isT}" data-date="${dStr}" title="${dStr}"></div>`;
+  }
+  const calRec = selectedCalDate ? state.dayMap[selectedCalDate] : null;
+  const calInfo = selectedCalDate
+    ? `<b>${fmtDate(selectedCalDate)}</b>: ${calRec ? (calRec.status==="done"?`Выполнено (${calRec.reps} отж.)`:calRec.note||calRec.status) : "Нет записей"}`
+    : "Нажми на любой квадратик календаря, чтобы увидеть день";
+
+  return `
+    <div class="card">
+      <div class="card-title"><span>Кривая прогресса</span><span>${pts.length} точек</span></div>
+      <div class="chart-wrap">
+        <svg class="chart-svg" viewBox="0 0 ${W} ${H}" style="min-width:${W}px">
+          <defs>
+            <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.01"/>
+            </linearGradient>
+          </defs>
+          ${gridSvg}
+          ${areaPath ? `<path d="${areaPath}" fill="url(#cg)"/>` : ""}
+          ${coords.length > 1 ? `<path d="${linePath}" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
+          ${dotsSvg}
+        </svg>
+      </div>
+      <div class="chart-tip">
+        <span>${curPt ? `<b>${fmtDate(curPt.date)}</b> — ${esc(curPt.label)}` : "Нет данных"}</span>
+        <strong style="color:var(--green)">${curPt ? curPt.norm : 1}</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🔮 Прогноз одиночества</span><span>если без сбросов</span></div>
+      <div class="forecast-grid">
+        <div class="f-item"><div class="f-val">${f30}</div><div class="f-lbl">Через 1 месяц</div></div>
+        <div class="f-item"><div class="f-val">${f90}</div><div class="f-lbl">Через 3 месяца</div></div>
+        <div class="f-item"><div class="f-val">${f180}</div><div class="f-lbl">Через полгода</div></div>
+        <div class="f-item"><div class="f-val">${f365}</div><div class="f-lbl">Через 1 год</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Календарь (70 дней)</span><span>как на GitHub</span></div>
+      <div class="hm-legend">
+        <span class="hm-leg-i"><i class="hm-dot hm-done"></i>Отжался</span>
+        <span class="hm-leg-i"><i class="hm-dot hm-rom"></i>Романтика</span>
+        <span class="hm-leg-i"><i class="hm-dot hm-sick"></i>Болел</span>
+        <span class="hm-leg-i"><i class="hm-dot hm-rel"></i>Отношения</span>
+        <span class="hm-leg-i"><i class="hm-dot hm-skip"></i>Пропуск</span>
+      </div>
+      <div class="hm-grid">${cells}</div>
+      <div class="chart-tip" style="margin-top:10px">${calInfo}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🏆 Вечные рекорды</span><span>не сгорают</span></div>
+      <div class="mini-grid" style="margin-bottom:0">
+        <div class="mini-stat"><div class="mini-v">${state.totalReps}</div><div class="mini-l">Всего отж.</div></div>
+        <div class="mini-stat"><div class="mini-v">${state.maxNorm}</div><div class="mini-l">Макс. норма</div></div>
+        <div class="mini-stat"><div class="mini-v">${state.maxStreak}</div><div class="mini-l">Лучший стрик</div></div>
+        <div class="mini-stat"><div class="mini-v">${state.totalDaysDone}</div><div class="mini-l">Дней закрыто</div></div>
+        <div class="mini-stat"><div class="mini-v" style="color:var(--pink)">${state.totalRomanceHits}</div><div class="mini-l">Сбросов ÷2</div></div>
+        <div class="mini-stat"><div class="mini-v" style="color:var(--yellow)">${state.totalSickHits}</div><div class="mini-l">Болезней</div></div>
+      </div>
+    </div>
+  `;
+}
+
+function renderGirlsTab(){
+  let listHtml = "";
+  if(!state.girls.length){
+    listHtml = `<div class="card empty-state">Список пока пуст — сердце свободно, бицепс в безопасности.<br><br>Добавь девушку, когда появится повод для сброса ÷2 или отношений.</div>`;
+  } else {
+    listHtml = state.girls.map(g=>{
+      const imm = g.hits >= 4;
+      const isCurRel = state.inRelationship && state.relGirlId === g.id;
+      let segs = "";
+      for(let i=0;i<4;i++){
+        segs += `<div class="g-seg ${i<g.hits ? (imm?"imm":"hit") : ""}"></div>`;
+      }
+      return `
+        <div class="girl-card">
+          <div class="girl-head">
+            <div class="girl-name">
+              <span>${esc(g.name)}</span>
+              ${imm ? `<span class="tag-imm">🛡️ ИММУНИТЕТ</span>` : ""}
+              ${isCurRel ? `<span class="tag-rel">💍 В ОТНОШЕНИЯХ</span>` : ""}
+            </div>
+            <strong style="font-size:13px;color:${imm?"var(--blue)":"var(--pink)"}">${g.hits}/4</strong>
+          </div>
+          <div class="girl-bars">${segs}</div>
+          <div class="girl-btns">
+            <button class="g-btn pink" data-grom="${g.id}">${imm?"Записать (0 урона)":"💔 Сброс ÷2"}</button>
+            ${!state.inRelationship ? `<button class="g-btn purple" data-grel="${g.id}">💍 Отношения</button>` : ""}
+            <button class="g-btn del" data-gdel="${g.id}" title="Удалить">✕</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  return `
+    <div class="card">
+      <div class="card-title"><span>Досье романтики</span><span>лимит 4 сброса / чел</span></div>
+      <div style="display:flex;gap:8px">
+        <input class="in" id="newGirlQuickIn" placeholder="Имя девушки..." maxlength="40">
+        <button class="btn-full" id="addGirlQuickBtn" style="width:auto;margin-top:0;padding:0 18px">+</button>
+      </div>
+    </div>
+    ${listHtml}
+  `;
+}
+
+function renderAchTab(){
+  const uCount = Object.keys(state.unlocked).length;
+  const pct = Math.round((uCount / ACHIEVEMENTS.length) * 100);
+  const cats = [
+    ["all","Все ("+ACHIEVEMENTS.length+")"],
+    ["unlocked","Открытые ("+uCount+")"],
+    ["locked","Закрытые"],
+    ["strength","💪 Сила"],
+    ["volume","🧱 Объём"],
+    ["streak","🔥 Стрики"],
+    ["romance","💔 Романтика"],
+    ["sick","🤒 Болезни"],
+    ["dark","☠️ Чёрный юмор"],
+    ["absurd","🤡 Мемы и абсурд"],
+    ["motivation","🦅 Мотивация"]
+  ];
+  const rarLabel = {common:"Обычная", rare:"Редкая", epic:"Эпик", legend:"Легенда", cursed:"Проклятая"};
+
+  const q = achSearch.trim().toLowerCase();
+  const filtered = ACHIEVEMENTS.filter(a=>{
+    const isU = !!state.unlocked[a.id];
+    if(achFilter==="unlocked" && !isU) return false;
+    if(achFilter==="locked" && isU) return false;
+    if(achFilter!=="all" && achFilter!=="unlocked" && achFilter!=="locked" && a.cat !== achFilter) return false;
+    if(q && !(a.t.toLowerCase().includes(q) || a.d.toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  // Sort unlocked first when viewing "all" or categories
+  filtered.sort((a,b)=>{
+    const ua = state.unlocked[a.id]?1:0, ub = state.unlocked[b.id]?1:0;
+    return ub - ua;
+  });
+
+  const chipsHtml = cats.map(c=>`<button class="chip ${achFilter===c[0]?"active":""}" data-cat="${c[0]}">${c[1]}</button>`).join("");
+  const listHtml = filtered.length ? filtered.map(a=>{
+    const dt = state.unlocked[a.id];
+    return `
+      <div class="ach-item ${dt?"unlocked":"locked"} rar-${a.rar}">
+        <div class="ach-ico">${a.icon}</div>
+        <div class="ach-body">
+          <div class="ach-top">
+            <div class="ach-name">${esc(a.t)}</div>
+            <span class="ach-rar r-${a.rar}">${rarLabel[a.rar]}</span>
+          </div>
+          <div class="ach-desc">${esc(a.d)}</div>
+          ${dt ? `<div class="ach-date">✓ Открыто ${fmtDate(dt)}</div>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("") : `<div class="empty-state">Ничего не найдено по этому фильтру.</div>`;
+
+  return `
+    <div class="ach-header">
+      <div class="prog-head" style="margin-bottom:8px">
+        <span style="color:var(--text);font-weight:800">🏆 Ачивки: ${uCount} из ${ACHIEVEMENTS.length}</span>
+        <span style="color:var(--green)">${pct}%</span>
+      </div>
+      <div class="prog-track" style="margin-bottom:10px"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <button class="btn-full sec" id="achOpenRanksBtn" style="margin-top:0;padding:10px">👑 Открыть таблицу всех рангов (${RANKS.length} шт.)</button>
+    </div>
+    <input class="search-in" id="achSearchIn" placeholder="Поиск среди ${ACHIEVEMENTS.length} ачивок..." value="${esc(achSearch)}">
+    <div class="chips">${chipsHtml}</div>
+    <div>${listHtml}</div>
+  `;
+}
+
+function renderHistoryTab(){
+  const icoMap = {
+    start:["🚀","var(--surface3)"],
+    done:["⚡","var(--green-bg)"],
+    levelup:["⬆️","var(--green-bg)"],
+    romance:["💔","var(--pink-bg)"],
+    immune:["🛡️","var(--blue-bg)"],
+    sick:["🤒","var(--yellow-bg)"],
+    rel:["💍","var(--purple-bg)"],
+    rel_end:["🚪","var(--purple-bg)"],
+    skip:["🦥","var(--surface3)"]
+  };
+  const items = state.history.map(h=>{
+    const m = icoMap[h.type] || ["•","var(--surface3)"];
+    return `
+      <div class="hist-item">
+        <div class="hist-dot" style="background:${m[1]}">${m[0]}</div>
+        <div class="hist-info">
+          <div class="hist-t">${esc(h.title)}</div>
+          <div class="hist-s">${fmtDate(h.date)} • ${esc(h.sub)}</div>
+        </div>
+        <div class="hist-val">${esc(h.delta)}</div>
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px">
+      <div>
+        <div style="font-size:14px;font-weight:800">Журнал событий</div>
+        <div style="font-size:11px;color:var(--muted)">Случайно ткнул не туда? Можно откатить.</div>
+      </div>
+      <button class="g-btn" id="undoBtn" style="flex:0 0 auto;padding:9px 14px">↶ Отменить</button>
+    </div>
+    ${items || `<div class="empty-state">История пока пуста.</div>`}
+  `;
+}
+
+/* === MODALS === */
+function openModal(html){
+  const root = document.getElementById("modalRoot");
+  root.innerHTML = `<div class="modal-bg" id="mBg"><div class="modal" id="mBox">${html}</div></div>`;
+  document.getElementById("mBg").addEventListener("click", e=>{ if(e.target.id==="mBg") closeModal(); });
+  const cls = root.querySelector(".m-close");
+  if(cls) cls.addEventListener("click", closeModal);
+}
+function closeModal(){ document.getElementById("modalRoot").innerHTML = ""; }
+
+function openRomanceModal(preGirlId){
+  const opts = state.girls.map(g=>`<option value="${g.id}" ${preGirlId===g.id?"selected":""}>${esc(g.name)} (${g.hits}/4${g.hits>=4?" 🛡️":""})</option>`).join("");
+  const preview = applyRound(state.norm / 2, state.rounding);
+  openModal(`
+    <div class="m-head"><div class="m-title">💔 Романтический сброс (÷2)</div><button class="m-close">✕</button></div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Норма изменится: <b>${state.norm} → ${preview}</b> (если у девушки ещё нет иммунитета 4/4).</div>
+    <div class="field">
+      <label>Кто виноват?</label>
+      <select class="in" id="romGirlSel">
+        ${opts}
+        <option value="__new__" ${!state.girls.length?"selected":""}>+ Новая девушка...</option>
+      </select>
+    </div>
+    <div class="field ${state.girls.length && preGirlId!=="__new__" ? "hide":""}" id="romNewGirlWrap">
+      <label>Имя новой девушки</label>
+      <input class="in" id="romNewGirlIn" placeholder="Например: Аня" maxlength="40">
+    </div>
+    <div class="field">
+      <label>Что случилось?</label>
+      <select class="in" id="romReasonSel">
+        <option value="Влюбился">Влюбился</option>
+        <option value="Сильно привязался">Сильно привязался</option>
+        <option value="Френдзона">Френдзона</option>
+        <option value="Расстались">Расстались</option>
+        <option value="Прочее">Прочее</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Заметка (необязательно)</label>
+      <input class="in" id="romNoteIn" placeholder="Пара слов для истории..." maxlength="120">
+    </div>
+    <button class="btn-full pink" id="romConfirmBtn">Принять удар (÷2)</button>
+  `);
+  const sel = document.getElementById("romGirlSel");
+  const nw = document.getElementById("romNewGirlWrap");
+  sel.addEventListener("change", ()=>nw.classList.toggle("hide", sel.value!=="__new__"));
+  document.getElementById("romConfirmBtn").addEventListener("click", ()=>{
+    logRomance(sel.value, document.getElementById("romNewGirlIn").value, document.getElementById("romReasonSel").value, document.getElementById("romNoteIn").value);
+  });
+}
+
+function openSickModal(){
+  const preview = applyRound(state.norm / 1.5, state.rounding);
+  openModal(`
+    <div class="m-head"><div class="m-title">🤒 Заболел (÷1.5)</div><button class="m-close">✕</button></div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:12px">Норма уменьшится с <b>${state.norm}</b> до <b>${preview}</b>. Береги себя!</div>
+    <div class="field">
+      <label>Симптомы / заметка (необязательно)</label>
+      <input class="in" id="sickNoteIn" placeholder="Температура, горло, лень..." maxlength="100">
+    </div>
+    <button class="btn-full yellow" id="sickConfirmBtn">Активировать дебафф ÷1.5</button>
+  `);
+  document.getElementById("sickConfirmBtn").addEventListener("click", ()=>{
+    logSick(document.getElementById("sickNoteIn").value);
+  });
+}
+
+function openRelModal(preGirlId){
+  const opts = state.girls.map(g=>`<option value="${g.id}" ${preGirlId===g.id?"selected":""}>${esc(g.name)}</option>`).join("");
+  openModal(`
+    <div class="m-head"><div class="m-title">💍 Начал отношения!</div><button class="m-close">✕</button></div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:12px">Норма обнулится до <b>1</b>, а счётчик встанет на паузу, пока вы вместе. Все рекорды и ачивки останутся навсегда.</div>
+    <div class="field">
+      <label>С кем?</label>
+      <select class="in" id="relGirlSel">
+        <option value="">Без имени</option>
+        ${opts}
+        <option value="__new__">+ Новая девушка...</option>
+      </select>
+    </div>
+    <div class="field hide" id="relNewWrap">
+      <label>Имя</label>
+      <input class="in" id="relNewIn" placeholder="Имя..." maxlength="40">
+    </div>
+    <button class="btn-full purple" id="relConfirmBtn">Подтвердить (обнулить до 1)</button>
+  `);
+  const sel = document.getElementById("relGirlSel");
+  const nw = document.getElementById("relNewWrap");
+  sel.addEventListener("change", ()=>nw.classList.toggle("hide", sel.value!=="__new__"));
+  document.getElementById("relConfirmBtn").addEventListener("click", ()=>{
+    startRelationship(sel.value, document.getElementById("relNewIn").value);
+  });
+}
+
+function openSkipModal(){
+  openModal(`
+    <div class="m-head"><div class="m-title">🦥 Пропуск дня</div><button class="m-close">✕</button></div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:14px">
+      Текущее правило: <b>${state.skipMode==="penalty" ? "Сброс стрика + штраф +2 отжимания к следующему дню" : "Сброс стрика без штрафа"}</b>.
+      Поменять правило можно в настройках.
+    </div>
+    <button class="btn-full sec" id="skipConfirmBtn">Записать пропуск</button>
+  `);
+  document.getElementById("skipConfirmBtn").addEventListener("click", logSkip);
+}
+
+function openRanksModal(){
+  state.flags.openedRanks = true;
+  checkAchievements();
+  saveState();
+  const cur = getRank(state.norm);
+  const rows = RANKS.map((r, i)=>{
+    const unlocked = state.maxNorm >= r.min;
+    const isCur = i === cur.idx;
+    return `
+      <div class="rank-row ${isCur?"cur":""} ${unlocked?"":"locked"}">
+        <div style="font-size:24px;width:32px;text-align:center">${r.icon}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:800">${esc(r.name)} ${isCur?"<span style='color:var(--green)'>(ТЫ ТУТ)</span>":""}</div>
+          <div style="font-size:11px;color:var(--muted)">${esc(r.desc)}</div>
+        </div>
+        <div style="font-size:12px;font-weight:800;color:${unlocked?"var(--green)":"var(--dim)"}">${r.min}+</div>
+      </div>
+    `;
+  }).join("");
+  openModal(`
+    <div class="m-head"><div class="m-title">👑 Все ранги (${RANKS.length})</div><button class="m-close">✕</button></div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Твой рекорд нормы: <b>${state.maxNorm}</b>. Текущий ранг зависит от текущей нормы.</div>
+    <div>${rows}</div>
+  `);
+}
+
+function openSettingsModal(){
+  state.flags.openedSettings = true;
+  checkAchievements();
+  saveState();
+
+  function exText(m){
+    return `Пример: 5 ÷ 1.5 = <b>${applyRound(5/1.5, m)}</b>, 9 ÷ 2 = <b>${applyRound(9/2, m)}</b>`;
+  }
+
+  openModal(`
+    <div class="m-head"><div class="m-title">⚙️ Настройки</div><button class="m-close">✕</button></div>
+    <div class="field">
+      <label>Округление при делении (÷2 и ÷1.5)</label>
+      <div class="seg-group" id="rndGrp">
+        <button class="seg-btn ${state.rounding==="floor"?"active":""}" data-r="floor">Вниз ⬇</button>
+        <button class="seg-btn ${state.rounding==="round"?"active":""}" data-r="round">Обычное</button>
+        <button class="seg-btn ${state.rounding==="ceil"?"active":""}" data-r="ceil">Вверх ⬆</button>
+      </div>
+      <div id="rndEx" style="font-size:12px;color:var(--muted);margin-top:7px">${exText(state.rounding)}</div>
+    </div>
+
+    <div class="field">
+      <label>Правило пропуска дня</label>
+      <div class="seg-group" style="grid-template-columns:1fr 1fr" id="skipGrp">
+        <button class="seg-btn ${state.skipMode==="none"?"active":""}" data-sk="none">Без штрафа</button>
+        <button class="seg-btn ${state.skipMode==="penalty"?"active":""}" data-sk="penalty">Штраф +2</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Проверка и тест</label>
+      <button class="btn-full sec" id="simDayBtn">⏩ Симулировать +1 день (сейчас ${fmtDate(currentDate())})</button>
+    </div>
+
+    <div class="field">
+      <label>Резервная копия прогресса</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button class="btn-full sec" id="expBtn" style="margin-top:0">📤 Экспорт JSON</button>
+        <button class="btn-full sec" id="impBtn" style="margin-top:0">📥 Импорт JSON</button>
+      </div>
+      <textarea class="in hide" id="backupArea" rows="4" style="margin-top:8px;font-size:11px" placeholder="Вставь сюда JSON резервной копии..."></textarea>
+      <button class="btn-full hide" id="impApplyBtn">Применить импорт</button>
+    </div>
+
+    <div class="field" style="margin-top:16px">
+      <button class="btn-full danger" id="wipeBtn">🗑️ Сбросить вообще всё</button>
+    </div>
+  `);
+
+  document.querySelectorAll("#rndGrp .seg-btn").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const old = state.rounding;
+      const nw = b.dataset.r;
+      if(old !== nw){
+        state.rounding = nw;
+        state.stats.roundingChanges = (state.stats.roundingChanges || 0) + 1;
+        if(old==="ceil" && nw==="floor") state.flags.ceilToFloor = true;
+        if(old==="floor" && nw==="ceil") state.flags.floorToCeil = true;
+        checkAchievements();
+        saveState();
+      }
+      document.querySelectorAll("#rndGrp .seg-btn").forEach(x=>x.classList.toggle("active", x.dataset.r===nw));
+      document.getElementById("rndEx").innerHTML = exText(nw);
+    });
+  });
+
+  document.querySelectorAll("#skipGrp .seg-btn").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      state.skipMode = b.dataset.sk;
+      saveState();
+      document.querySelectorAll("#skipGrp .seg-btn").forEach(x=>x.classList.toggle("active", x.dataset.sk===state.skipMode));
+      render();
+    });
+  });
+
+  document.getElementById("simDayBtn").addEventListener("click", ()=>{
+    simulateNextDay();
+    closeModal();
+  });
+
+  document.getElementById("expBtn").addEventListener("click", ()=>{
+    state.flags.exportedBackup = true;
+    checkAchievements();
+    saveState();
+    const str = JSON.stringify(state);
+    const area = document.getElementById("backupArea");
+    area.value = str;
+    area.classList.remove("hide");
+    document.getElementById("impApplyBtn").classList.add("hide");
+    if(navigator.clipboard){
+      navigator.clipboard.writeText(str).then(()=>showToast("Скопировано!","Резервная копия в буфере обмена.")).catch(()=>{});
+    } else {
+      showToast("Готово","Скопируй текст из поля ниже.");
+    }
+  });
+
+  document.getElementById("impBtn").addEventListener("click", ()=>{
+    const area = document.getElementById("backupArea");
+    area.value = "";
+    area.classList.remove("hide");
+    document.getElementById("impApplyBtn").classList.remove("hide");
+  });
+
+  document.getElementById("impApplyBtn").addEventListener("click", ()=>{
+    try{
+      const parsed = JSON.parse(document.getElementById("backupArea").value.trim());
+      if(!parsed || typeof parsed.norm !== "number") throw new Error("bad");
+      state = Object.assign(makeDefaultState(), parsed);
+      state.flags.importedBackup = true;
+      checkAchievements();
+      saveState();
+      closeModal();
+      render();
+      showToast("Импортировано!","Прогресс успешно восстановлен.");
+    }catch(e){
+      showToast("Ошибка JSON","Неверный формат резервной копии.");
+    }
+  });
+
+  let wipeStep = 0;
+  document.getElementById("wipeBtn").addEventListener("click", (e)=>{
+    wipeStep++;
+    if(wipeStep === 1){
+      e.target.textContent = "Точно удалить всё? Нажми ещё раз";
+    } else {
+      state = makeDefaultState();
+      saveState();
+      closeModal();
+      render();
+      showToast("Сброшено","Всё начато с чистого листа.");
+    }
+  });
+}
+
+/* === SHARE CARD GENERATOR === */
+function openShareModal(){
+  state.flags.openedShare = true;
+  checkAchievements();
+  saveState();
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1280;
+  const ctx = canvas.getContext("2d");
+
+  // Background gradient
+  const bg = ctx.createLinearGradient(0,0,1080,1280);
+  bg.addColorStop(0, "#0b1115");
+  bg.addColorStop(0.5, "#09090b");
+  bg.addColorStop(1, "#140b16");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0,0,1080,1280);
+
+  // Subtle glow
+  const glow = ctx.createRadialGradient(540, 320, 40, 540, 320, 460);
+  glow.addColorStop(0, state.inRelationship ? "rgba(168,85,247,0.28)" : "rgba(16,185,129,0.24)");
+  glow.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0,0,1080,820);
+
+  // Border frame
+  ctx.strokeStyle = "rgba(255,255,255,0.1)";
+  ctx.lineWidth = 4;
+  roundRect(ctx, 44, 44, 992, 1192, 46);
+  ctx.stroke();
+
+  // Header
+  ctx.fillStyle = "#10b981";
+  roundRect(ctx, 90, 96, 74, 74, 22);
+  ctx.fill();
+  ctx.fillStyle = "#041a12";
+  ctx.font = "900 42px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("⚡", 127, 148);
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#f4f4f8";
+  ctx.font = "800 36px sans-serif";
+  ctx.fillText("ОТЖИМАНИЯ ДО ОТНОШЕНИЙ", 188, 134);
+  ctx.fillStyle = "#9494a8";
+  ctx.font = "600 24px sans-serif";
+  ctx.fillText("Статистика на " + fmtDate(currentDate()), 188, 168);
+
+  // Rank pill
+  const r = getRank(state.norm);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "rgba(255,255,255,0.06)";
+  roundRect(ctx, 140, 225, 800, 74, 37);
+  ctx.fill();
+  ctx.fillStyle = "#f4f4f8";
+  ctx.font = "700 32px sans-serif";
+  ctx.fillText(r.icon + "  " + r.name, 540, 274);
+
+  // Big norm number
+  ctx.fillStyle = state.inRelationship ? "#d8b4fe" : "#10b981";
+  ctx.font = "900 210px sans-serif";
+  ctx.fillText(String(state.norm), 540, 500);
+  ctx.fillStyle = "#9494a8";
+  ctx.font = "700 30px sans-serif";
+  ctx.fillText(state.inRelationship ? "В ОТНОШЕНИЯХ (НА ПАУЗЕ)" : "ТЕКУЩАЯ НОРМА В ДЕНЬ", 540, 555);
+
+  // Quote
+  ctx.fillStyle = "#7a7a92";
+  ctx.font = "italic 26px sans-serif";
+  wrapText(ctx, "«" + r.desc + "»", 540, 620, 860, 34);
+
+  // Stats boxes (2x3)
+  const uCount = Object.keys(state.unlocked).length;
+  const boxes = [
+    ["ВСЕГО ОТЖАЛСЯ", String(state.totalReps), "#10b981"],
+    ["РЕКОРД НОРМЫ", String(state.maxNorm), "#f59e0b"],
+    ["СТРИК / ЛУЧШИЙ", state.streak + " / " + state.maxStreak, "#38bdf8"],
+    ["РОМАНТИКА ÷2", String(state.totalRomanceHits), "#f43f5e"],
+    ["БОЛЕЗНИ ÷1.5", String(state.totalSickHits), "#fbbf24"],
+    ["АЧИВКИ", uCount + " / " + ACHIEVEMENTS.length, "#a855f7"]
+  ];
+  boxes.forEach((b, idx)=>{
+    const col = idx % 2, row = Math.floor(idx / 2);
+    const bx = 90 + col * 462;
+    const by = 710 + row * 150;
+    ctx.fillStyle = "#14141c";
+    roundRect(ctx, bx, by, 438, 126, 26);
+    ctx.fill();
+    ctx.strokeStyle = "#272733";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#9494a8";
+    ctx.font = "700 22px sans-serif";
+    ctx.fillText(b[0], bx + 28, by + 44);
+    ctx.fillStyle = b[2];
+    ctx.font = "900 48px sans-serif";
+    ctx.fillText(b[1], bx + 28, by + 100);
+  });
+
+  // Footer
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#525268";
+  ctx.font = "600 22px sans-serif";
+  ctx.fillText("Правила: старт 1 • +4 каждые 10 дн. • романтика ÷2 (макс 4/чел) • болезнь ÷1.5", 540, 1192);
+
+  const dataUrl = canvas.toDataURL("image/png");
+  openModal(`
+    <div class="m-head"><div class="m-title">📸 Карточка для скриншота</div><button class="m-close">✕</button></div>
+    <img class="share-img" src="${dataUrl}" alt="Статистика">
+    <button class="btn-full" id="dlShareBtn">⬇️ Скачать картинку (PNG)</button>
+  `);
+  document.getElementById("dlShareBtn").addEventListener("click", ()=>{
+    state.flags.downloadedShare = true;
+    checkAchievements();
+    saveState();
+    const a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = "pushups-stats-" + currentDate() + ".png";
+    a.click();
+    showToast("Карточка скачана!","Теперь можешь закинуть её в чат.");
+  });
+}
+
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y, x+w, y+h, r);
+  ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r);
+  ctx.arcTo(x, y, x+w, y, r);
+  ctx.closePath();
+}
+function wrapText(ctx, text, x, y, maxW, lineH){
+  const words = text.split(" ");
+  let line = "";
+  let cy = y;
+  for(const w of words){
+    const test = line ? line + " " + w : w;
+    if(ctx.measureText(test).width > maxW && line){
+      ctx.fillText(line, x, cy);
+      line = w; cy += lineH;
+    } else line = test;
+  }
+  if(line) ctx.fillText(line, x, cy);
+}
+
+/* === EVENT BINDING === */
+function bindTabEvents(){
+  if(activeTab==="home"){
+    const doneBtn = document.getElementById("doneBtn");
+    if(doneBtn) doneBtn.addEventListener("click", ()=>completeToday(false));
+    const endRelBtn = document.getElementById("endRelBtn");
+    if(endRelBtn) endRelBtn.addEventListener("click", endRelationship);
+    const openRanksBtn = document.getElementById("openRanksBtn");
+    if(openRanksBtn) openRanksBtn.addEventListener("click", openRanksModal);
+    const heroNum = document.getElementById("heroNum");
+    if(heroNum) heroNum.addEventListener("click", ()=>{
+      state.stats.heroTaps = (state.stats.heroTaps || 0) + 1;
+      checkAchievements(); saveState();
+    });
+    const tog = document.getElementById("toggleClickerBtn");
+    if(tog) tog.addEventListener("click", ()=>{
+      state.clickerOpen = !state.clickerOpen;
+      state.flags.openedClicker = true;
+      checkAchievements(); saveState(); render();
+    });
+    document.querySelectorAll(".c-btn").forEach(b=>{
+      b.addEventListener("click", ()=>{
+        const v = b.dataset.add;
+        const target = state.norm + (state.penaltyDebt || 0);
+        if(v==="reset"){
+          state.clickerCount = 0;
+          state.flags.resetClicker = true;
+        } else {
+          state.clickerCount += Number(v);
+          state.stats.clickerTaps = (state.stats.clickerTaps || 0) + 1;
+          if(state.clickerCount > target) state.flags.overclicked = true;
+          if(state.clickerCount >= target){
+            completeToday(true);
+            return;
           }
         }
-      }
-    };
-  </script>
-
-  <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
-    }
-    html, body {
-      background-color: #09090b;
-      color: #f4f4f5;
-      font-family: 'Inter', system-ui, sans-serif;
-      overscroll-behavior-y: none;
-    }
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 4px;
-      height: 4px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #27272a;
-      border-radius: 9999px;
-    }
-    /* Safe area padding for mobile bottom nav */
-    .pb-safe {
-      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-      animation: fadeIn 0.22s ease-out forwards;
-    }
-  </style>
-</head>
-<body class="min-h-screen bg-zinc-950 text-zinc-100 flex justify-center selection:bg-emerald-500/30">
-
-  <!-- App Shell (Mobile-first centered container) -->
-  <div class="w-full max-w-md min-h-screen flex flex-col relative bg-zinc-950">
-
-    <!-- Top Header -->
-    <header class="sticky top-0 z-30 bg-zinc-950/85 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3.5 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-          <svg class="w-5 h-5 text-zinc-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-sm font-extrabold tracking-tight leading-tight text-white">Отжимания</h1>
-          <p class="text-[11px] font-medium text-zinc-400 leading-tight">до отношений</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <div id="header-days-badge" class="px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-300">
-          0 дн.
-        </div>
-        <button onclick="switchTab('settings')" aria-label="Настройки" class="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white active:scale-95 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Main Content Container -->
-    <main id="app-content" class="flex-1 px-4 pt-4 pb-28 overflow-y-auto">
-      <!-- Rendered dynamically by JS -->
-    </main>
-
-    <!-- Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-800/90 px-2 pt-2 pb-safe">
-      <div class="grid grid-cols-4 gap-1">
-        <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
-          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-          </svg>
-          <span class="text-[11px] font-semibold">Главная</span>
-        </button>
-
-        <button onclick="switchTab('chart')" id="nav-chart" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
-          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
-          </svg>
-          <span class="text-[11px] font-semibold">График</span>
-        </button>
-
-        <button onclick="switchTab('girls')" id="nav-girls" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
-          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-          </svg>
-          <span class="text-[11px] font-semibold">Девушки</span>
-        </button>
-
-        <button onclick="switchTab('history')" id="nav-history" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition">
-          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span class="text-[11px] font-semibold">История</span>
-        </button>
-      </div>
-    </nav>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm pointer-events-none opacity-0 transition-all duration-300 translate-y-[-8px]">
-      <div id="toast-inner" class="px-4 py-3 rounded-2xl bg-zinc-900 border border-zinc-700 shadow-2xl text-sm font-medium text-white flex items-center gap-2.5">
-        <span id="toast-icon">✨</span>
-        <span id="toast-text" class="flex-1"></span>
-      </div>
-    </div>
-
-    <!-- Reusable Modal Overlay -->
-    <div id="modal-overlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
-      <div id="modal-box" class="w-full max-w-md bg-zinc-900 border-t sm:border border-zinc-800 rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[88vh] overflow-y-auto animate-fade-in">
-        <!-- Modal content injected dynamically -->
-      </div>
-    </div>
-
-  </div>
-
-  <script>
-    // =========================================================================
-    // 1. STATE & STORAGE MANAGEMENT
-    // =========================================================================
-    const STORAGE_KEY = 'pushup_challenge_v1';
-    let currentTab = 'home';
-    let chartMode = 'key'; // 'key' (upgrades/debuffs) or 'all'
-    let selectedChartIndex = null;
-    let toastTimer = null;
-
-    /**
-     * Returns today's date string in local timezone (YYYY-MM-DD)
-     */
-    function getTodayStr() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
-
-    /**
-     * Formats timestamp to short Russian date/time (e.g. "08.12, 14:30")
-     */
-    function formatDateTime(ts) {
-      const d = new Date(ts);
-      const day = String(d.getDate()).padStart(2, '0');
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const hours = String(d.getHours()).padStart(2, '0');
-      const mins = String(d.getMinutes()).padStart(2, '0');
-      return `${day}.${month} · ${hours}:${mins}`;
-    }
-
-    function formatShortDate(ts) {
-      const d = new Date(ts);
-      return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
-    }
-
-    /**
-     * Default initial state for a fresh challenge
-     */
-    function getInitialState() {
-      const now = Date.now();
-      return {
-        pushups: 1,
-        cycleDays: 0, // 0..9 completed days in current 10-day cycle
-        totalCompletedDays: 0,
-        lastCompletedDate: null,
-        rounding: 'round', // 'ceil' | 'round' | 'floor'
-        inRelationship: false,
-        partnerId: null,
-        girls: [],
-        history: [
-          {
-            id: 'h_init',
-            timestamp: now,
-            type: 'start',
-            title: 'Старт челленджа',
-            detail: 'Начинаем с 1 отжимания в день',
-            prevPushups: 1,
-            newPushups: 1
-          }
-        ],
-        undoStack: []
-      };
-    }
-
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return getInitialState();
-        const parsed = JSON.parse(raw);
-        return { ...getInitialState(), ...parsed };
-      } catch (e) {
-        console.error('Ошибка загрузки localStorage:', e);
-        return getInitialState();
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.error('Ошибка сохранения localStorage:', e);
-        showToast('Не удалось сохранить данные', '⚠️');
-      }
-    }
-
-    /**
-     * Saves a deep snapshot of current state to undoStack before mutating
-     */
-    function pushUndoSnapshot() {
-      const { undoStack, ...snapshot } = state;
-      const cloned = JSON.parse(JSON.stringify(snapshot));
-      state.undoStack = [cloned, ...(state.undoStack || [])].slice(0, 15);
-    }
-
-    /**
-     * Restores the most recent state from undoStack
-     */
-    function performUndo() {
-      if (!state.undoStack || state.undoStack.length === 0) {
-        showToast('Нечего отменять', 'ℹ️');
-        return;
-      }
-      const [prev, ...rest] = state.undoStack;
-      state = { ...prev, undoStack: rest };
-      saveState();
-      render();
-      showToast('Последнее действие отменено', '↩️');
-    }
-
-    // =========================================================================
-    // 2. CORE MATH & RULES ENGINE
-    // =========================================================================
-    function applyRounding(value, mode = state.rounding) {
-      let res = value;
-      if (mode === 'ceil') res = Math.ceil(value);
-      else if (mode === 'floor') res = Math.floor(value);
-      else res = Math.round(value);
-      return Math.max(1, res);
-    }
-
-    function getGirlById(id) {
-      return state.girls.find(g => g.id === id) || null;
-    }
-
-    function isDoneToday() {
-      return state.lastCompletedDate === getTodayStr();
-    }
-
-    /**
-     * Marks today as completed (or simulates a completed day if forceSimulate = true)
-     */
-    function completeDay(forceSimulate = false) {
-      if (state.inRelationship) {
-        showToast('Счётчик на паузе во время отношений', '❤️');
-        return;
-      }
-      if (!forceSimulate && isDoneToday()) {
-        showToast('Сегодня уже выполнено!', '✅');
-        return;
-      }
-
-      pushUndoSnapshot();
-      const prevPushups = state.pushups;
-      state.totalCompletedDays += 1;
-      state.cycleDays += 1;
-      if (!forceSimulate) {
-        state.lastCompletedDate = getTodayStr();
-      }
-
-      if (state.cycleDays >= 10) {
-        state.pushups += 4;
-        state.cycleDays = 0;
-        state.history.unshift({
-          id: 'h_' + Date.now() + Math.random().toString(36).slice(2, 6),
-          timestamp: Date.now(),
-          type: 'upgrade',
-          title: 'Цикл 10 дней завершён! (+4)',
-          detail: `Норма выросла: ${prevPushups} → ${state.pushups} отжиманий`,
-          prevPushups,
-          newPushups: state.pushups
-        });
-        showToast(`Апгрейд! Теперь норма: ${state.pushups} (+4)`, '🔥');
-      } else {
-        state.history.unshift({
-          id: 'h_' + Date.now() + Math.random().toString(36).slice(2, 6),
-          timestamp: Date.now(),
-          type: 'done',
-          title: forceSimulate ? 'Симуляция дня' : 'День выполнен',
-          detail: `Сделано ${state.pushups} отж. · Цикл ${state.cycleDays}/10`,
-          prevPushups,
-          newPushups: state.pushups
-        });
-        showToast(`Отлично! День ${state.cycleDays} из 10 закрыт`, '💪');
-      }
-
-      saveState();
-      render();
-    }
-
-    /**
-     * Undoes today's completion if user tapped accidentally
-     */
-    function undoTodayCompletion() {
-      if (!isDoneToday()) return;
-      // If the very last action in undoStack corresponds to today, use Undo
-      if (state.undoStack && state.undoStack.length > 0 && state.history[0] && (state.history[0].type === 'done' || state.history[0].type === 'upgrade')) {
-        performUndo();
-      } else {
-        pushUndoSnapshot();
-        state.lastCompletedDate = null;
-        saveState();
-        render();
-        showToast('Отметка за сегодня снята', '↩️');
-      }
-    }
-
-    /**
-     * Applies Sickness debuff (÷1.5)
-     */
-    function applySickness() {
-      pushUndoSnapshot();
-      const prev = state.pushups;
-      const next = applyRounding(prev / 1.5);
-      state.pushups = next;
-      state.history.unshift({
-        id: 'h_' + Date.now(),
-        timestamp: Date.now(),
-        type: 'sick',
-        title: 'Заболел (÷1.5)',
-        detail: `Норма: ${prev} → ${next} отжиманий`,
-        prevPushups: prev,
-        newPushups: next
+        checkAchievements(); saveState(); render();
       });
-      saveState();
-      closeModal();
-      render();
-      showToast(`Выздоравливай! Норма снижена до ${next}`, '🤒');
-    }
-
-    /**
-     * Applies a romantic event for a specific girl (with 4-reset cap)
-     * eventType: 'love' | 'attach' | 'rel_start' | 'rel_end'
-     */
-    function applyRomanticEvent(girlId, eventType) {
-      const girl = getGirlById(girlId);
-      if (!girl) return;
-
-      pushUndoSnapshot();
-      const prev = state.pushups;
-      let next = prev;
-      let limitReached = false;
-
-      if (girl.resets < 4) {
-        next = applyRounding(prev / 2);
-        girl.resets += 1;
-        state.pushups = next;
-      } else {
-        limitReached = true;
-      }
-
-      const labels = {
-        love: 'Влюбился',
-        attach: 'Сильно привязался',
-        rel_start: 'Начал отношения',
-        rel_end: 'Закончил отношения'
-      };
-
-      let extraNote = '';
-      if (eventType === 'rel_start') {
-        state.inRelationship = true;
-        state.partnerId = girl.id;
-        state.cycleDays = 0; // Resets 10-day progress to Day 1 (0/10)
-        extraNote = ' · Пауза, цикл сброшен (0/10)';
-      } else if (eventType === 'rel_end') {
-        state.inRelationship = false;
-        state.partnerId = null;
-        extraNote = ' · Пауза снята';
-      }
-
-      const resetLabel = limitReached
-        ? `Лимит 4/4 (норма ${prev} не снижена)`
-        : `Сброс ${girl.resets}/4 · ${prev} → ${next}`;
-
-      state.history.unshift({
-        id: 'h_' + Date.now(),
-        timestamp: Date.now(),
-        type: eventType,
-        title: `${labels[eventType]} — ${girl.name}`,
-        detail: `${resetLabel}${extraNote}`,
-        prevPushups: prev,
-        newPushups: next,
-        girlName: girl.name,
-        resetCount: girl.resets
-      });
-
-      saveState();
-      closeModal();
-      render();
-
-      if (limitReached) {
-        showToast('Лимит 4/4 достигнут — норма не снижена', '🛡️');
-      } else if (eventType === 'rel_start') {
-        showToast(`Отношения с ${girl.name}! Пауза и норма ${next}`, '❤️');
-      } else if (eventType === 'rel_end') {
-        showToast(`Отношения завершены. Возврат в строй: ${next}`, '💔');
-      } else {
-        showToast(`${labels[eventType]} (${girl.name}): ${prev} → ${next}`, '💘');
-      }
-    }
-
-    function addGirl(name) {
-      const trimmed = name.trim();
-      if (!trimmed) return null;
-      const existing = state.girls.find(g => g.name.toLowerCase() === trimmed.toLowerCase());
-      if (existing) return existing;
-
-      const newGirl = {
-        id: 'g_' + Date.now() + Math.random().toString(36).slice(2, 5),
-        name: trimmed,
-        resets: 0
-      };
-      state.girls.unshift(newGirl);
-      saveState();
-      return newGirl;
-    }
-
-    function deleteGirl(girlId) {
-      if (state.inRelationship && state.partnerId === girlId) {
-        showToast('Сначала завершите текущие отношения', '⚠️');
-        return;
-      }
-      pushUndoSnapshot();
-      state.girls = state.girls.filter(g => g.id !== girlId);
-      saveState();
-      closeModal();
-      render();
-      showToast('Запись удалена', '🗑️');
-    }
-
-    // =========================================================================
-    // 3. UI UTILITIES (TOAST & MODAL)
-    // =========================================================================
-    function showToast(text, icon = '✨') {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-text').textContent = text;
-      document.getElementById('toast-icon').textContent = icon;
-      toast.classList.remove('opacity-0', 'translate-y-[-8px]');
-      toast.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-[-8px]');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 3000);
-    }
-
-    function openModal(html) {
-      const overlay = document.getElementById('modal-overlay');
-      const box = document.getElementById('modal-box');
-      box.innerHTML = html;
-      overlay.classList.remove('hidden');
-      overlay.classList.add('flex');
-    }
-
-    function closeModal() {
-      const overlay = document.getElementById('modal-overlay');
-      overlay.classList.add('hidden');
-      overlay.classList.remove('flex');
-    }
-
-    // Close modal on backdrop click
-    document.getElementById('modal-overlay').addEventListener('click', (e) => {
-      if (e.target.id === 'modal-overlay') closeModal();
     });
-
-    function switchTab(tab) {
-      currentTab = tab;
-      selectedChartIndex = null;
-      render();
-      window.scrollTo({ top: 0, behavior: 'instant' });
+    const romBtn = document.getElementById("romBtn");
+    if(romBtn) romBtn.addEventListener("click", ()=>openRomanceModal());
+    const sickBtn = document.getElementById("sickBtn");
+    if(sickBtn) sickBtn.addEventListener("click", openSickModal);
+    const relBtn = document.getElementById("relBtn");
+    if(relBtn) relBtn.addEventListener("click", ()=>openRelModal());
+    const skipBtn = document.getElementById("skipBtn");
+    if(skipBtn) skipBtn.addEventListener("click", openSkipModal);
+    const hs = document.getElementById("homeShareBtn");
+    if(hs) hs.addEventListener("click", openShareModal);
+  }
+  else if(activeTab==="chart"){
+    document.querySelectorAll(".ch-pt").forEach(pt=>{
+      pt.addEventListener("click", ()=>{
+        selectedChartIdx = Number(pt.dataset.ci);
+        state.flags.tappedChartPoint = true;
+        checkAchievements(); saveState(); render();
+      });
+    });
+    document.querySelectorAll(".hm-cell").forEach(c=>{
+      c.addEventListener("click", ()=>{
+        selectedCalDate = c.dataset.date;
+        state.flags.tappedCalendar = true;
+        checkAchievements(); saveState(); render();
+      });
+    });
+  }
+  else if(activeTab==="girls"){
+    const addBtn = document.getElementById("addGirlQuickBtn");
+    const addIn = document.getElementById("newGirlQuickIn");
+    if(addBtn && addIn){
+      const doAdd = ()=>{
+        const nm = addIn.value.trim();
+        if(!nm) return;
+        pushUndo();
+        createGirlObj(nm);
+        checkAchievements(); saveState(); render();
+        showToast("Добавлено", nm + " теперь в списке (0/4).");
+      };
+      addBtn.addEventListener("click", doAdd);
+      addIn.addEventListener("keydown", e=>{ if(e.key==="Enter") doAdd(); });
     }
+    document.querySelectorAll("[data-grom]").forEach(b=>b.addEventListener("click", ()=>openRomanceModal(b.dataset.grom)));
+    document.querySelectorAll("[data-grel]").forEach(b=>b.addEventListener("click", ()=>openRelModal(b.dataset.grel)));
+    document.querySelectorAll("[data-gdel]").forEach(b=>b.addEventListener("click", ()=>deleteGirl(b.dataset.gdel)));
+  }
+  else if(activeTab==="ach"){
+    const rb = document.getElementById("achOpenRanksBtn");
+    if(rb) rb.addEventListener("click", openRanksModal);
+    const sIn = document.getElementById("achSearchIn");
+    if(sIn){
+      sIn.addEventListener("input", ()=>{
+        achSearch = sIn.value;
+        if(achSearch.trim().length >= 2) state.flags.searchedAch = true;
+        if(/(девушк|секс|любов|трах|поцелу)/i.test(achSearch)) state.flags.naughtySearch = true;
+        checkAchievements(true); saveState();
+        const pos = sIn.selectionStart;
+        render();
+        const fresh = document.getElementById("achSearchIn");
+        if(fresh){ fresh.focus(); fresh.setSelectionRange(pos, pos); }
+      });
+    }
+    document.querySelectorAll(".chip").forEach(ch=>{
+      ch.addEventListener("click", ()=>{
+        achFilter = ch.dataset.cat;
+        state.stats.filterClicks = (state.stats.filterClicks || 0) + 1;
+        if(achFilter==="locked") state.flags.viewedLocked = true;
+        if(achFilter==="unlocked") state.flags.viewedUnlocked = true;
+        if(achFilter==="dark") state.flags.viewedDark = true;
+        if(achFilter==="romance") state.flags.viewedRomance = true;
+        checkAchievements(); saveState(); render();
+      });
+    });
+  }
+  else if(activeTab==="history"){
+    const ub = document.getElementById("undoBtn");
+    if(ub) ub.addEventListener("click", undoLast);
+  }
+}
 
-    // =========================================================================
-    // 4. MODALS (SICK, ROMANTIC EVENT, ADD GIRL, MANUAL EDIT)
-    // =========================================================================
-    function openSickModal() {
-      const next = applyRounding(state.pushups / 1.5);
-      const modeNames = { ceil: 'Вверх', round: 'По математике', floor: 'Вниз' };
-      openModal(`
-        <div class="flex items-center justify-between mb-4">
-          <h3 class="text-lg font-bold text-amber-400 flex item
+/* === GLOBAL LISTENERS === */
+document.querySelectorAll(".nb").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    activeTab = btn.dataset.tab;
+    visitedTabs.add(activeTab);
+    if(visitedTabs.size >= 5) state.flags.visitedAllTabs = true;
+    if(activeTab==="ach") state.stats.achTabOpens = (state.stats.achTabOpens || 0) + 1;
+    if(activeTab==="chart") state.stats.chartTabOpens = (state.stats.chartTabOpens || 0) + 1;
+    if(activeTab==="history") state.flags.openedHistory = true;
+    if(activeTab==="girls" && new Date().getHours() < 5) state.flags.girlsTabAtNight = true;
+    checkAchievements(); saveState(); render();
+    window.scrollTo(0,0);
+  });
+});
+
+document.getElementById("settingsBtn").addEventListener("click", openSettingsModal);
+document.getElementById("shareTopBtn").addEventListener("click", openShareModal);
+document.getElementById("logoBtn").addEventListener("click", ()=>{
+  state.stats.logoTaps = (state.stats.logoTaps || 0) + 1;
+  checkAchievements(); saveState();
+  if(state.stats.logoTaps === 10) showToast("⚡ Пасхалка!","Ты нашёл секрет логотипа.");
+});
+
+/* === DYNAMIC PWA MANIFEST === */
+try{
+  const mf = {
+    name: "Отжимания до отношений",
+    short_name: "Отжимания",
+    start_url: ".",
+    display: "standalone",
+    background_color: "#09090b",
+    theme_color: "#09090b",
+    icons: [{
+      src: document.getElementById("dyn-icon").href,
+      sizes: "192x192",
+      type: "image/svg+xml"
+    }]
+  };
+  const blob = new Blob([JSON.stringify(mf)], {type:"application/manifest+json"});
+  const link = document.createElement("link");
+  link.rel = "manifest";
+  link.href = URL.createObjectURL(blob);
+  document.head.appendChild(link);
+}catch(e){}
+
+/* === INIT === */
+checkAchievements(true);
+saveState();
+render();
+
+})();
+</script>
+</body>
+</html>
